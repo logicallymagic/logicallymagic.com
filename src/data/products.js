@@ -82,6 +82,17 @@ export const products = [
     external: 'https://bill8.dev/',
   },
   {
+    id: 'serv8',
+    name: 'Serv8',
+    category: 'IT Service Management',
+    tagline: 'AI-driven service management with accountable agents',
+    description:
+      'The fourteen FitSM processes as eleven Rust services — every process executed by agents bound to a named human owner, with autonomy earned on evidence.',
+    image: '/img/project-grid/serv8.png',
+    href: '/products/sentin8-platform/serv8',
+    external: 'https://serv.sentin8.dev/',
+  },
+  {
     id: 'email8',
     name: 'Email8',
     category: 'Communication',
@@ -272,5 +283,12 @@ export const productCategories = [
     description:
       'Modern email infrastructure — transfer engine, JMAP data core, and full-protocol access.',
     href: '/products/sentin8-platform/email8',
+  },
+  {
+    label: 'IT Service Management',
+    description:
+      'The FitSM processes with agents bound to named human process owners — Serv8.',
+    href: '/products/sentin8-platform/serv8',
+    icon: '\u{1F6E0}\uFE0F',
   },
 ];

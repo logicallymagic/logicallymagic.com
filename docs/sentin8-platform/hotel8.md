@@ -1,7 +1,7 @@
 ---
 title: Hotel8 — hospitality
 sidebar_label: Hotel8
-sidebar_position: 7
+sidebar_position: 8
 description: Hotel8 delivers hospitality — property management, point of sale, channel distribution, metasearch, loyalty, and guest upsell as one composable vertical.
 image: /img/project-grid/hotel8.jpg
 keywords: [hospitality, pms, pos, channel manager, metasearch, loyalty, upsell]

@@ -1,7 +1,7 @@
 ---
 title: Health8 — healthcare
 sidebar_label: Health8
-sidebar_position: 8
+sidebar_position: 9
 description: Health8 is the eighth vertical of the Sentin8 platform, currently in design — healthcare built on mandatory tenant isolation and a complete audit trail.
 image: /img/project-grid/health8-thumb.svg
 keywords: [healthcare, ehr, health records, tenant isolation, audit]

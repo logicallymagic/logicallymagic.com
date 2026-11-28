@@ -1,7 +1,7 @@
 ---
 title: Email8 — modern email infrastructure
 sidebar_label: Email8
-sidebar_position: 6
+sidebar_position: 7
 description: Email8 delivers email — an SMTP/LMTP transfer engine, a mail and collaboration data core with JMAP, and full-protocol mailbox access.
 image: /img/project-grid/email8.jpg
 keywords: [email, smtp, lmtp, jmap, imap, mailbox, collaboration]
