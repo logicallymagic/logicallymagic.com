@@ -39,7 +39,22 @@ const config = {
           docItemComponent: '@theme/DocItem',
           showLastUpdateTime: false,
         },
-        blog: false,
+        blog: {
+          routeBasePath: '/blog',
+          blogTitle: 'logically MAGIC Blog',
+          blogDescription:
+            'Insights on capital markets, post-quantum security, applied AI, and building enterprise in the 5th Dimension.',
+          postsPerPage: 10,
+          showReadingTime: true,
+          feedOptions: {
+            type: ['rss', 'atom'],
+            title: 'logically MAGIC Blog',
+            description:
+              'Insights on capital markets, post-quantum security, applied AI, and building enterprise in the 5th Dimension.',
+            copyright: `Copyright © ${new Date().getFullYear()} logically MAGIC Inc.`,
+          },
+          onInlineTags: 'warn',
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -85,6 +100,7 @@ const config = {
         items: [
           {label: 'Products', to: '/products', position: 'left'},
           {label: 'Services', to: '/services', position: 'left'},
+          {label: 'Blog', to: '/blog', position: 'left'},
           {label: 'About', to: '/about', position: 'left'},
           {label: 'Contact', to: '/contact', position: 'left'},
           {
@@ -116,6 +132,7 @@ const config = {
           {
             title: 'More',
             items: [
+              {label: 'Blog', to: '/blog'},
               {label: 'Contact', to: '/contact'},
             ],
           },
