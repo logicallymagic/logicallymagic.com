@@ -615,3 +615,50 @@ html {
     border-radius: 10px;
   }
 }
+
+/* ---------- Blog infinite scroll ---------- */
+.lm-blog-sentinel {
+  height: 1px;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.lm-blog-loader {
+  text-align: center;
+  padding: 1rem 0 1.5rem;
+  color: var(--lm-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lm-blog-error {
+  text-align: center;
+  padding: 0.75rem 0;
+  color: #b42318;
+  font-size: 0.92rem;
+}
+
+.lm-blog-retry {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--lm-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lm-blog-end {
+  text-align: center;
+  padding: 1.25rem 0 2rem;
+  color: var(--lm-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lm-blog-load-more {
+  display: block;
+  margin: 1.25rem auto 2rem;
+}
