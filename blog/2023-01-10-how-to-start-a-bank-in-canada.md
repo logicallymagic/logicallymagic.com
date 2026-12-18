@@ -8,6 +8,8 @@ image: /img/blog/how-to-start-a-bank-in-canada.jpg
 description: 'A practical walkthrough of the OSFI three-phase process for chartering a Schedule I bank in Canada — from pre-application to Letters Patent to the Order to commence business.'
 ---
 
+![How to Start a Bank in Canada](/img/blog/how-to-start-a-bank-in-canada.jpg)
+
 Every few years, a new crop of founders decides that Canada needs another bank. Sometimes the pitch is a digital-first account for a niche the incumbents ignore; sometimes it is a lending model built around a market the Big Five have never bothered to understand; sometimes it is infrastructure that would simply work better with a deposit licence attached. The idea is usually the easy part. What follows is a chartering process that is slow, documentary, and deliberately sceptical — and understanding it before you begin is the difference between a viable application and an expensive education.
 
 In Canada, that process is administered by the **Office of the Superintendent of Financial Institutions (OSFI)** under the federal **Bank Act**. It runs through two separate approvals and three phases, and in practice it takes somewhere between a year and eighteen months — longer if the business plan is thin, the capital plan is optimistic, or the people involved have not done this before.

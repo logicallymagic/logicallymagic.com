@@ -1,0 +1,83 @@
+---
+title: 'Mandatory Tenant Isolation: Compliance as a Side Effect'
+slug: mandatory-tenant-isolation
+date: 2024-05-14
+authors: [logicallymagic]
+tags: [sentin8, security, compliance, multi-tenancy]
+image: /img/blog/mandatory-tenant-isolation.jpg
+description: 'Multi-tenancy is usually a configuration setting. Making tenant isolation mandatory turns it into an architectural fact — and makes compliance evidence a byproduct of normal operation.'
+---
+
+![Mandatory Tenant Isolation: Compliance as a Side Effect](/img/blog/mandatory-tenant-isolation.jpg)
+
+Multi-tenant software has a quiet, structural weakness: isolation is something developers have to remember to implement. A query must include the tenant filter. A cache key must include the tenant. A background job must carry the tenant context. Miss one, and one customer sees another customer's data.
+
+Most platforms address this with review, testing, and configuration discipline. That works — until it doesn't. The alternative is to make isolation **structurally mandatory**.
+
+<!-- truncate -->
+
+## The problem with configurable isolation
+
+In a typical multi-tenant system, isolation is a feature you enable. It appears in query filters, in storage partitioning, in cache keys, and in background workers. Each place is a chance to get it wrong.
+
+The failure modes are well known:
+
+- **A missing filter.** A new query forgets the tenant predicate and returns rows across tenants.
+- **A shared cache.** A cache key omits the tenant, so one customer's response is served to another.
+- **Cross-tenant background work.** A job processes all tenants together and writes results without scoping.
+- **Misconfiguration.** A setting is flipped, and isolation silently weakens.
+
+Each is a bug rather than a design decision. But a security model that depends on the absence of bugs is a fragile one.
+
+## Mandatory isolation instead
+
+**Mandatory tenant isolation** means isolation is enforced by the platform rather than configured by the developer. Every workload is isolated by default, and multi-tenancy cannot be misconfigured away.
+
+That has a few concrete meanings:
+
+- **Isolation is enforced at the storage layer.** A request cannot see another tenant's data regardless of how the query was written.
+- **There is no off switch.** Isolation is not a configuration option; it is part of the substrate every service runs on.
+- **Every tenant is its own boundary.** Customers, accounts, environments — each is held in its own isolation boundary by construction.
+- **New services inherit it.** A vertical added to the platform is isolated from day one, without re-implementing the mechanism.
+
+## Why it matters for regulated industries
+
+For finance, healthcare, and government, tenant isolation is not a feature request; it is a requirement. A tenancy leak in those sectors is a reportable incident with regulatory consequences.
+
+The usual compliance path is to demonstrate controls through policy, process, and testing. That is real work: policies to write, tests to run, evidence to assemble, auditors to satisfy.
+
+Mandatory isolation changes the nature of the evidence. Because isolation is architectural, compliance evidence is generated as a **side effect of normal operation** rather than assembled by hand before an audit. Every authorization decision is recorded with its evidence; compliance reporting becomes a query, not a project.
+
+That is the "compliance as a side effect" claim, and it is more than marketing. When the security property is structural, the audit trail that proves it is structural too.
+
+## The connection to authorization
+
+Isolation and authorization are two halves of the same guarantee.
+
+**Isolation** constrains *what* a request can touch: only the records belonging to its tenant.
+
+**Live authorization** constrains *what a subject may do* at that moment: policy changes and revocations apply immediately everywhere, so a permission granted is a permission granted now, not until a token expires.
+
+Together they mean that a request's reach is bounded by both the tenant boundary and the current policy — neither of which can be silently weakened by a missed filter or a stale claim.
+
+## Isolation in the rest of the platform
+
+Mandatory tenant isolation is one of the foundational properties of **Sentin8**, the post-quantum, zero-static-secret platform. It is paired with:
+
+- **One identity plane** — a single source of truth for subjects, roles, and policy across verticals.
+- **Zero static secrets** — nothing to leak, rotate, or forget.
+- **Complete audit trail** — evidence-grade audit journaling on every action.
+
+Because verticals inherit the platform, isolation is consistent across the portfolio: Bank8 for banking, OpenFin8 for open finance, Wallet8 for credentials, Exchange8 for capital markets, and the rest all run on the same tenancy model. A customer onboarding to one vertical is isolated by the same mechanism as every other.
+
+## A practical note on evaluation
+
+If you are evaluating a platform that claims tenant isolation, the useful question is not "does it support multi-tenancy?" It is: **what happens when a developer makes a mistake?**
+
+If the answer is "the platform prevents the mistake from crossing a tenant boundary," the isolation is structural. If the answer is "we review carefully and test for that," the isolation is procedural — and procedural isolation is only as good as the process on its worst day.
+
+## Sources and further reading
+
+- Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
+- Sentin8 Platform overview: [Sentin8 Platform](/products/sentin8-platform)
+- Related: [Why We Removed Every Static Secret from the Platform](/blog/why-we-removed-every-static-secret)
