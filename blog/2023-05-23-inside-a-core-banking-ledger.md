@@ -40,6 +40,51 @@ A core banking ledger takes that convention literally. Each money movement is an
 
 The result is a ledger that is **self-auditing**. If the ledger is internally consistent, the sum of all debits equals the sum of all credits at every point in time. A discrepancy is not a rounding mystery; it is a bug that fails loudly.
 
+## What a posting actually looks like
+
+The mechanics are worth walking through, because the structure explains the guarantees.
+
+A posting typically carries:
+
+- **An account** — which ledger account is affected.
+- **A side** — debit or credit.
+- **An amount** — with the currency and precision fixed by the ledger, not by the caller.
+- **A transaction reference** — the transaction this posting belongs to.
+- **A timestamp and sequence** — when it was recorded and where in the log it sits.
+- **A description and metadata** — the reference, counterparty, or business event that explains it.
+
+A **transaction** groups the postings that must succeed or fail together. A transfer of $100 from account A to account B is a transaction with two postings: debit A $100, credit B $100. The ledger enforces the invariant — the postings of a committed transaction sum to zero — before the transaction commits.
+
+That enforcement point is important. If an application bug attempts to post a transaction that does not balance, the ledger rejects it. The invariant is not a report run afterward; it is a constraint on every write.
+
+## Holds, reversals, and corrections
+
+Real banking needs more than "move money." The ledger has to represent money that is *reserved* or *corrected* without ever editing history.
+
+**Holds.** A hold places a temporary restriction on funds — an authorization on a card, a pending deposit, a lien. In a posting ledger, a hold is represented as postings against a hold or pending account rather than a change to the available balance. When the hold is captured, it converts to settled postings; when it is released, the hold postings are reversed.
+
+**Reversals.** A mistaken transaction is never deleted. It is reversed by a new transaction that offsets the original — a credit against the original debit, a debit against the original credit. Both transactions stay in the history, so the audit trail shows what happened and what was done about it.
+
+**Corrections.** Adjustments, fees, interest accruals, and chargebacks are all postings. There is no separate "adjust the balance" operation, because that would break the invariant.
+
+This is what "money never edits" means in practice: every change to what an account holds is a new entry in the history, and the history explains itself.
+
+## Idempotency: the property that prevents double posting
+
+In a distributed system, retries are inevitable. A client sends a transfer, the response is lost, and the client retries. Without protection, the transfer is posted twice.
+
+A ledger handles this with **idempotency keys**. Each request carries a unique identifier; the ledger records it with the transaction. If a request with the same key arrives again, the ledger returns the original result rather than posting a second time.
+
+That property is what makes a ledger safe behind a network: a retry is a no-op, not a duplicate. It also makes reconciliation cleaner, because there is a one-to-one relationship between a client request and a ledger transaction.
+
+## Concurrency and ordering
+
+Two payments settling against the same account at the same time is the ordinary case, not the exception. A ledger must serialise the effects on an account while allowing the system as a whole to scale.
+
+The usual approaches are optimistic concurrency on an account sequence number, or a per-account lock ordered by account ID. Both produce the same guarantee: the postings for an account have a well-defined order, and the resulting balance is the same regardless of which request arrived first.
+
+This matters for dispute resolution. If you can identify the sequence of postings, you can answer "what was the balance at 14:32:07?" exactly, not approximately.
+
 ## Why this matters beyond accounting
 
 It is tempting to file double-entry under "finance team's problem." In practice the property pays off across the whole system.
@@ -71,6 +116,30 @@ It is **not** a payment gateway. A gateway moves instructions to external scheme
 It is **not** a reporting database. Reporting is a read model on top of the ledger, shaped for queries and analytics.
 
 It is **not** an immutable blockchain. The immutability here is a property of the ledger's own append-only log, enforced by the application's transaction boundaries. It does not require a distributed consensus network — though the same event history is what makes an audit trail provable.
+
+It is **not** a general-purpose event store bolted onto a bank. The ledger is the system of record for money; the rest of the platform — payments, cards, customer data — is built around it. When the ledger is an afterthought, the seams show up as reconciliation failures.
+
+## Chart of accounts: the other half of the design
+
+A ledger also has to define *what accounts exist* and *what may be posted to them*. That is the chart of accounts — and it is as important as the posting engine.
+
+A bank's chart of accounts includes customer deposit accounts, internal suspense and clearing accounts, fee and interest income accounts, and liability accounts for settlement obligations. Each account has a type (asset, liability, equity, income, expense) and a normal side (debit or credit).
+
+The structure enforces accounting logic. A customer deposit is a liability with a credit normal balance: when the customer deposits, the bank's liability increases (credit). When the customer withdraws, the liability decreases (debit). The corresponding asset — cash at the central bank or a correspondent — moves on the other side.
+
+Getting these relationships right is what makes a trial balance meaningful. Every posting lands on both sides, every account type behaves according to its nature, and the ledger can compute the bank's position without a separate reconciliation exercise.
+
+## The trial balance and the period close
+
+Because the ledger balances at every transaction, the trial balance — the list of all accounts and their balances — is always internally consistent. A period close becomes, in large part, a reporting and review exercise rather than a matching exercise.
+
+What still requires care is the *external* reconciliation: ensuring the ledger matches statements from counterparties, card networks, and settlement systems. But the internal consistency is guaranteed by structure, which is a large part of what a finance team spends its time chasing.
+
+## What this means for a new bank
+
+For a founder building a bank, the ledger is one of the earliest and least glamorous decisions — and one of the most consequential. A ledger built on mutable balances can be made to work, but every later feature (holds, reversals, fee accrual, multi-currency) encounters the same question: how do we change the balance without losing the history?
+
+A double-entry, event-sourced ledger answers that question once. Every new capability is a new kind of posting or a new projection, not a new way of editing the balance.
 
 ## How Bank8 approaches it
 

@@ -26,6 +26,16 @@ The model has three roles:
 - **Holder** — receives, stores, and presents them (in a wallet).
 - **Verifier** — requests and validates presentations.
 
+## The three roles, and why decoupling matters
+
+The Issuer–Holder–Verifier model is worth contrasting with the identity systems it replaces.
+
+In a traditional login, the identity provider is involved every time the user authenticates — it is the verifier's counterparty on every session. That means the identity provider sees every service the user accesses.
+
+In a verifiable-credential model, the issuer is involved **once**, at issuance. After that, the holder presents the credential directly to verifiers. The verifier validates the issuer's signature without contacting the issuer, and the issuer does not learn where its credential is being used.
+
+That shift has privacy consequences: a credential issued for one purpose can be presented elsewhere without the issuer tracking it. Combined with selective disclosure, it allows a holder to prove a specific claim without revealing the rest.
+
 ## The standards that matter
 
 A production wallet needs to speak several protocol layers.
@@ -39,11 +49,25 @@ A production wallet needs to speak several protocol layers.
 
 OID4VCI supports deferred issuance: the issuer may return a transaction ID and a polling interval when it cannot issue immediately, and the wallet retrieves the credential later.
 
+The protocol has a few notable details:
+
+- **Credential offer** — the issuer can offer a credential through a QR code or deep link, carrying either the offer itself or a reference (`credential_offer_uri`) the wallet fetches.
+- **Proof of possession** — the wallet proves control of a key during the credential request, so the credential is bound to the holder's device (cryptographic key binding).
+- **Nonce endpoint** — the issuer can require a fresh nonce in each proof, which prevents replay of a proof.
+- **Notification endpoint** — the wallet can tell the issuer whether a credential was accepted, deleted, or failed, which closes the lifecycle loop.
+- **Encryption** — credential requests and responses can be encrypted at the application layer on top of TLS, using a key published in the issuer's metadata.
+
 ### Presentation — OID4VP
 
 **OpenID for Verifiable Presentations (OID4VP) 1.0** is the standard for presenting credentials to a verifier. It includes **DCQL** (the Digital Credentials Query Language), which lets a verifier describe exactly which claims it needs — and lets a wallet select the minimum matching credential.
 
 DCQL is what makes **selective disclosure** practical: a verifier who needs "over 18" gets a proof of age, not the holder's date of birth.
+
+The presentation flow has its own set of important mechanisms:
+
+- **`direct_post`** — the verifier's request is submitted to an endpoint, and the wallet posts the presentation back through a back-channel, so the presentation is not exposed in a browser URL.
+- **Encrypted responses** — the presentation response can be encrypted to the verifier's key, protecting claims from intermediaries.
+- **Digital Credentials API** — a browser API that lets a web verifier invoke the wallet directly, rather than relying on redirects.
 
 ### Formats — SD-JWT and mdoc
 
@@ -52,15 +76,23 @@ Two credential formats dominate the ecosystem:
 - **IETF SD-JWT VC** (`dc+sd-jwt`) — a JSON-based format with selectively disclosable claims.
 - **ISO/IEC 18013-5** (`mso_mdoc`) — the format used for mobile driving licences and other mobile documents.
 
+The two differ in how they represent selective disclosure. **SD-JWT** uses salts and hashes: each disclosable claim is salted and hashed into the main JWT, and the holder reveals only the claims (and salts) the verifier asked for. The verifier checks each revealed claim against its hash.
+
+**mdoc** uses a CBOR-based data model with an issuer signature over a set of namespace-scoped data elements. The holder constructs a presentation containing only the requested elements, and the verifier verifies the issuer's signature over the mobile security object.
+
 A conformant wallet must support the formats its issuers use, and present them via the protocol the verifier speaks.
 
 ### Revocation and status
 
 Credentials can be revoked or suspended. The **IETF Token Status List** provides an efficient mechanism: a wallet checks the status before presenting, and a revoked credential stops working rather than being presented in error.
 
+The status list is a bitstring published by the issuer, with a credential referencing an index into it. A verifier (or the wallet) checks the bit at that index. It is efficient — one list can cover many credentials — and it can be updated without reissuing credentials.
+
 ### Interoperability targets
 
-**HAIP** and the **W3C Digital Credentials API** are the interop targets that wallets are tested against, with **eIDAS 2.0 / EUDI** on the same protocol layer in the EU.
+**HAIP** (OpenID Foundation's High Assurance Interoperability Profile) and the **W3C Digital Credentials API** are the interop targets that wallets are tested against, with **eIDAS 2.0 / EUDI** on the same protocol layer in the EU.
+
+The EU's digital identity framework is a major driver of the ecosystem: eIDAS 2.0 requires member states to make a digital identity wallet available to citizens, and the EUDI wallet architecture is built on the same OID4VCI/OID4VP and credential-format standards. That means a wallet built to those standards is positioned for both public-sector and private-sector use cases.
 
 ## What "consent-first" means in a wallet
 
@@ -96,6 +128,32 @@ It ships as the components a vertical actually needs:
 | **wallet8-wallet** | The reference Flutter web wallet: scan intake, the vault, the consent preview, and the Digital Credentials API shim. |
 
 It is spec-first — every protocol function cites the section it implements — and supports OID4VCI 1.0, OID4VP 1.0 (including DCQL, `direct_post`, encrypted responses, and the Digital Credentials API), mdoc and SD-JWT formats, and the OAuth/JOSE substrate of PKCE, PAR, JAR, DPoP, and Token Status List.
+
+## The privacy properties that make it worth building
+
+It is worth being explicit about the privacy gains, because they are the reason verifiable credentials exist rather than just being a more complex way to show a loyalty card.
+
+**Data minimization.** Instead of showing an ID document and revealing the holder's name, address, and date of birth, a verifier can request exactly the claim it needs. "Over 18" is a proof, not a date of birth.
+
+**Unlinkability.** A holder can present a different derived proof each time, so two verifiers cannot correlate the presentations as the same person — if the credential format and issuer support it. Batch issuance of credentials with distinct keys is one mechanism.
+
+**No issuer tracking.** Because the issuer is not involved in presentation, it does not learn where or when its credential was used.
+
+**Holder control.** The holder decides what to present and approves the exact claim set. The wallet is not a passive store; it is the holder's agent.
+
+None of these is automatic. A wallet that ignores selective disclosure and presents the whole credential would defeat the purpose — which is why the consent-first design matters.
+
+## How a wallet can defeat these properties
+
+The privacy properties depend on implementation choices, not just protocol support.
+
+- **Presenting the whole credential** when a subset would do — the verifier gets more than it needed.
+- **Reusing the same credential instance** across verifiers, enabling correlation.
+- **Storing plaintext credentials** in an application database rather than an encrypted vault.
+- **Failing to check revocation**, so a revoked credential is still presented.
+- **Presenting without an explicit consent screen**, so the holder does not see what was shared.
+
+That is why a wallet has to be evaluated on its design as well as its protocol conformance.
 
 ## Who should be building this
 

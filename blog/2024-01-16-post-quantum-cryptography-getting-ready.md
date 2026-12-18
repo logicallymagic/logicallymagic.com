@@ -22,15 +22,31 @@ Today's public-key cryptography rests on number-theoretic problems that conventi
 
 Symmetric cryptography (like AES) fares differently. Grover's algorithm offers a quadratic speedup against brute force, which is a real but manageable concern — doubling key sizes addresses it. The sharp edge is asymmetric cryptography: key exchange, digital signatures, and the certificates that bind them.
 
-## The standards arrive
+That distinction matters for prioritisation. AES-256 and other symmetric algorithms are not the urgent problem; they can be strengthened by increasing key sizes. The migration that cannot be solved by a parameter change is public-key cryptography — TLS handshakes, signature schemes, certificate chains, and the key exchange that protects every connection.
 
-In August 2024, NIST finalized its first principal set of post-quantum encryption standards — the capstone of an eight-year standardization effort that evaluated dozens of candidate algorithms from around the world. The three completed standards are:
+## The standards: from drafts to finals
 
-- **FIPS 203** — **ML-KEM** (Module-Lattice-Based Key-Encapsulation Mechanism), based on the CRYSTALS-Kyber algorithm. The primary standard for general encryption, with comparatively small keys and fast operation.
+NIST's post-quantum standardization project is one of the longest-running efforts in modern cryptography. It began in 2016 with a public call for algorithms, evaluated dozens of candidates from around the world, and by 2022 had announced four algorithms for standardization: **CRYSTALS-Kyber**, **CRYSTALS-Dilithium**, **SPHINCS+**, and **FALCON**.
+
+Draft standards for the first three were released in August 2023. The final standards followed in August 2024, with the algorithms renamed:
+
+- **FIPS 203** — **ML-KEM** (Module-Lattice-Based Key-Encapsulation Mechanism), based on CRYSTALS-Kyber. The primary standard for general encryption, with comparatively small keys and fast operation.
 - **FIPS 204** — **ML-DSA** (Module-Lattice-Based Digital Signature Algorithm), based on CRYSTALS-Dilithium. The primary standard for digital signatures.
 - **FIPS 205** — **SLH-DSA** (Stateless Hash-Based Digital Signature Algorithm), based on SPHINCS+. A backup signature method built on a different mathematical approach.
 
 A fourth standard, **FN-DSA** (based on FALCON), was planned for a later release. NIST also continued evaluating additional algorithms as backups. The message from the standardization project was straightforward: these are ready for immediate use, and organizations should begin integrating them rather than waiting for future standards.
+
+## Why the algorithms are the easy part
+
+The difficulty with post-quantum migration is not the mathematics — it is the estate. Consider what has to change:
+
+**Key sizes grow, sometimes dramatically.** A classical ECDSA P-256 key is 32 bytes; an ML-DSA public key is over a thousand. TLS certificates, handshake messages, and protocol buffers all assume sizes that no longer hold. Some embedded and hardware systems cannot accommodate the larger keys at all.
+
+**Certificates and chains have to change.** Every certificate authority, every certificate pin, every validation library, and every hardware security module has to support the new signature algorithms. That is a distributed migration across organizations that do not move in lockstep.
+
+**Protocols need new negotiation.** TLS must be extended to advertise and agree on post-quantum key exchange. Hybrid groups — combining a classical and a post-quantum algorithm — are the practical bridge: the connection is protected even if one of them is broken.
+
+**Cryptography is embedded everywhere.** Every application, SDK, library, and dependency may use public-key cryptography. An inventory is a prerequisite for migration.
 
 ## Why "getting ready" is the hard part
 
@@ -44,6 +60,20 @@ The algorithms are the easy layer. The difficulty is everything around them:
 
 **Hybrid approaches.** Most practical deployments pair a post-quantum algorithm with a classical one, so the connection remains secure if either is broken. Supporting hybrid key exchange is a concrete, achievable milestone.
 
+**Performance and size trade-offs.** Post-quantum algorithms have different profiles: larger keys, larger signatures, more computation. For a web request that is a marginal cost; for a constrained device or a high-throughput trading system, it is an engineering problem.
+
+## What the timelines look like
+
+There is no global "quantum day," but there are dates that matter.
+
+**NIST finalized the principal standards** in 2024, and has been clear that organizations should begin integration immediately.
+
+**Government guidance** — including in the United States and Europe — has been setting migration timelines, with national security systems and critical infrastructure expected to move first. Industry bodies have been publishing their own guidance on prioritisation.
+
+**Regulators are expected to follow.** For financial institutions, the likely shape is supervisory guidance asking for a cryptographic inventory, a migration plan, and evidence of progress — the same pattern as other model-risk and operational-resilience requirements.
+
+The practical implication: the organizations that start inventory and planning now will be the ones that are not scrambling when a deadline is set.
+
 ## Security posture, not just algorithms
 
 Post-quantum readiness works best when it sits inside a broader security model rather than bolted on top of one. The platforms that will transition most cleanly are those that already minimize what can be stolen.
@@ -53,6 +83,8 @@ Post-quantum readiness works best when it sits inside a broader security model r
 **Live authorization.** When permission changes take effect immediately everywhere, a compromised token has a bounded blast radius. That property is valuable regardless of the cryptography underneath, and it compounds with post-quantum key exchange.
 
 **Complete audit.** A transition you cannot verify is not a transition. Evidence-grade audit journaling tells you exactly which systems used which algorithms, when, and for what.
+
+There is a second-order benefit too: a platform that relies on an identity plane and live exchange has fewer places where cryptography is assumed. Migration becomes a change in the platform layer rather than a rewrite of every service.
 
 ## How Sentin8 approaches it
 

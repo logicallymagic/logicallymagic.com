@@ -29,6 +29,28 @@ A simple billing flow — customer subscribes, card is charged — is not very h
 
 Each is a small project. Together they are the reason billing teams exist.
 
+## The billing lifecycle
+
+It helps to walk through what a subscription actually involves over its life.
+
+**Plan and trial.** A customer signs up for a plan, perhaps with a free trial. The system records the subscription, the plan terms, and the trial end.
+
+**First charge.** On the billing date, the system calculates the amount due — prorated if the customer started mid-cycle or changed plans.
+
+**Recurring charge.** Each period, the system generates an invoice, attempts payment, and records the outcome.
+
+**Failed payment (dunning).** If a card fails, the system retries on a schedule, notifies the customer, and applies a grace period before restricting access.
+
+**Upgrade, downgrade, cancel.** Plan changes mid-cycle require proration — credit for unused time on the old plan, charge for the remaining time on the new plan.
+
+**Refund and credit.** A refund reverses a charge; a credit adjusts a future invoice. Both have accounting consequences.
+
+**Chargeback.** A customer disputes a charge with their issuer. The payment network reverses the funds and notifies the merchant; the merchant may respond with evidence.
+
+**Reconciliation and reporting.** The ledger must agree with the payment processor's settlement report, and finance must be able to report revenue.
+
+Every step produces state, and every state transition can be a source of discrepancy if the system is not designed around a single ledger.
+
 ## The ledger underneath
 
 The core design choice in Bill8 is that billing sits on a **double-entry money engine**, the same discipline that powers Bank8.
@@ -36,6 +58,8 @@ The core design choice in Bill8 is that billing sits on a **double-entry money e
 That means every charge and refund is an accounting posting, not a number in a table. Reconciliation is structural: the numbers finance keeps and the numbers the product shows are the same numbers.
 
 The practical effects are substantial. Revenue recognition can be derived from the ledger. Refunds and credits reconcile by construction. A dispute can be traced from charge to posting to settlement.
+
+It also makes **multi-merchant** flows coherent. A marketplace sale that splits 90% to the merchant and 10% to the platform is a set of postings that sum to zero — not two separate wallets with a nightly reconciliation between them.
 
 ## What the engine covers
 
@@ -57,11 +81,30 @@ Webhook delivery is unreliable by nature — networks fail, endpoints restart, e
 
 Bill8 addresses this with **signed, ordered webhook delivery** — cryptographically verifiable events that engineers can trust.
 
+There are several properties that make webhooks reliable:
+
+- **Signatures** — each event is signed with a key the receiver can verify, so the receiver can confirm the event came from the provider.
+- **Ordering** — events carry a sequence so the receiver can detect gaps or out-of-order delivery.
+- **Retries with backoff** — a failed delivery is retried on a schedule until the receiver acknowledges it.
+- **Idempotency** — every event has a unique ID so a duplicate delivery can be ignored safely.
+- **Replay** — the provider can resend an event if the receiver lost it.
+
+Those are the same properties a ledger has for money, applied to integration events. It is the same discipline of "make the system reconstructable and verifiable."
+
 ## Fraud screening before the chargeback
 
 Fraud screening runs **at checkout**, before the charge is completed. That timing matters: a transaction declined up front costs nothing, while one that becomes a chargeback costs fees, disputes, and customer trust.
 
 Screening at checkout is an engineering constraint — it has to be fast enough not to hurt conversion — but it is the only point where intervention prevents the cost rather than reporting it.
+
+What screening looks at varies, but common signals include:
+
+- **Card and device patterns** — whether the card or device has been associated with fraud before.
+- **Velocity** — too many attempts in a short window.
+- **Mismatches** — billing address, country, and card attributes that do not line up.
+- **Risk scores** from payment-processor and network tools.
+
+The decision has to be made in the checkout path, which is why screening is an engineering challenge as much as a risk one.
 
 ## Who it is for
 

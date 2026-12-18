@@ -32,6 +32,23 @@ Three sensors give three positions over time. That is not enough to measure ever
 
 That "your own optimal model" is a key choice. Coaching against a generic professional's swing is often counterproductive; bodies differ. Comparing a golfer to their own best movement focuses feedback on improvement.
 
+It is worth being concrete about what the reconstruction produces. From hand, hip, and shoulder positions, a kinematic model can infer:
+
+- **Joint angles** at the major joints over time — the sequence of rotations through the swing.
+- **Swing plane and path** — the plane in which the club (and arms) travel, and its orientation relative to the target.
+- **Sequencing and timing** — the order and relative timing of hip, shoulder, and hand motion.
+- **Tempo** — the ratio of backswing to downswing time, a well-known golf metric.
+
+Those are the measurements a coach would make by eye or with a multi-camera setup. Reconstructing them from three points is what makes a non-intrusive system possible.
+
+## What inverse kinematics actually solves
+
+The name can mislead. **Forward kinematics** computes end positions from known joint angles — given the angles of shoulder, elbow, and wrist, where is the hand? **Inverse kinematics** solves the reverse: given the hand position, what joint angles produce it?
+
+Inverse kinematics is harder because the problem is often **under-determined** — many combinations of joint angles can put the hand at the same point. Real solutions add constraints: physiological joint limits, smoothness, and assumptions about how the body moves.
+
+For the golf swing, the reconstruction combines the measured positions with constraints to recover a plausible joint trajectory — the same technique used in robotics, animation, and clinical gait analysis.
+
 ## Why a recurrent network
 
 A golf swing is a **sequence**. The important properties — x-factor, transition, release — are about timing and order, not about any single frame.
@@ -40,11 +57,38 @@ Single-frame analysis fundamentally misses this. A static image of a backswing t
 
 A **recurrent neural network** models the swing as a time series. It sees the sequence, captures the ordering, and learns how the movement evolves across the swing cycle. Because the model runs continuously, feedback arrives during the swing cycle rather than after a video review.
 
+Recurrent networks are well suited to this because they maintain an internal state that flows from one time step to the next — which is exactly what a swing is. A feed-forward model sees each frame in isolation; a recurrent model sees the history of the swing so far.
+
+The modern variants — LSTM and GRU — were designed to capture longer-range dependencies, which matters for a motion where the backswing sets up the downswing and the transition is where many faults originate.
+
 ## Millisecond feedback
 
 The system captures and checks movements every millisecond. That has a practical consequence for coaching: feedback can be immediate.
 
 Video-based coaching is retrospective — you hit, watch the replay, make an adjustment, hit again. Sensor-based coaching with a continuous model can tell the golfer what happened as it happens.
+
+The timing of feedback is not a trivial UX detail. Motor learning research has long emphasised that feedback delivered close to the movement is more effective than feedback delayed by minutes. A system that can comment on the swing during the swing cycle is in a different category from a video review.
+
+## Why "non-intrusive" is a design principle
+
+Adoption of any coaching technology is won or lost on friction. The industry has seen plenty of capable systems that failed because setting them up was a chore: camera calibration, lighting conditions, wearable suits, instrumented equipment.
+
+The design principle here is the opposite: three tiny sensors that a golfer wears and forgets. Lower friction means more sessions, more data, and a better model — a virtuous cycle.
+
+That is a pattern that recurs in applied AI: the system that gets used is often the one that asks the least of the user, not the one with the most sophisticated model.
+
+## Sensor fusion: making three points trustworthy
+
+Three sensors are only useful if their readings can be combined reliably. That is the **sensor fusion** problem.
+
+Each sensor measures in its own frame of reference, at its own rate, with its own noise. To reconstruct a swing, the pipeline has to:
+
+- **Synchronise** the sensors in time, so a reading from the hand can be compared with one from the hip.
+- **Align** their coordinate frames, so the positions are expressed in a common reference — typically relative to the body.
+- **Calibrate** for mounting position, so the sensor's location on the hand is known relative to the wrist.
+- **Filter** noise without smoothing away the features that matter.
+
+This is the unglamorous part of applied ML, and it is where many projects fail. A model trained on clean laboratory data can perform poorly if the sensor fusion in the field is sloppy.
 
 ## Why the architecture generalizes
 
@@ -55,7 +99,20 @@ The specific application is golf, but the architecture is a template:
 - **Recurrent sequence models** — learn patterns in time-ordered data.
 - **Real-time inference** — deliver feedback during the action rather than after it.
 
-That template applies widely: industrial machinery monitoring, physical therapy and rehabilitation tracking, ergonomics and human-factors analysis. In each case, a handful of sensors and the right model can produce insight that previously required expensive equipment or expert observation.
+That template applies widely:
+
+- **Industrial machinery monitoring** — accelerometers and vibration sensors on a machine, reconstructed into operating states, with anomalies flagged in real time.
+- **Physical therapy and rehabilitation** — a few sensors tracking joint motion during exercises, with feedback on form and progress.
+- **Ergonomics and human-factors analysis** — posture and movement in a workplace reconstructed from sparse sensors.
+- **Sports performance** — the same approach applied to other athletic movements.
+
+In each case, a handful of sensors and the right model can produce insight that previously required expensive equipment or expert observation.
+
+## A note on data and feedback loops
+
+A sensor system that coaches a golfer also accumulates data — swings, outcomes, adjustments. That creates a feedback loop: the more a golfer uses it, the better the model understands their movement, and the more useful the feedback becomes.
+
+That loop is a product effect, not just a modelling one. It is why the non-intrusive design matters: a system that gets worn is a system that gets used, and a system that gets used gets better.
 
 ## The broader principle
 

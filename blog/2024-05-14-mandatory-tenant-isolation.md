@@ -29,6 +29,18 @@ The failure modes are well known:
 
 Each is a bug rather than a design decision. But a security model that depends on the absence of bugs is a fragile one.
 
+## The three models of multi-tenancy
+
+It helps to distinguish the models commonly called "multi-tenant":
+
+**Shared schema.** Every tenant's data lives in the same tables, distinguished by a tenant ID column. Isolation depends on every query filtering by that column. It is the cheapest to operate and the most fragile to get wrong — a single missing predicate is a data breach.
+
+**Separate schema.** Each tenant has its own schema (for example, within a shared database), so the query path is scoped by schema. This reduces the chance of cross-tenant reads, though shared connection pools and application-level routing remain risk points.
+
+**Isolated databases or containers.** Each tenant has its own database instance or dedicated infrastructure. Isolation is strongest, but the operational cost — provisioning, backups, migrations per tenant — grows linearly with the number of tenants.
+
+The interesting design is not picking one of these three. It is making the isolation boundary an enforced property of the platform, whichever model underlies it, so that a developer cannot accidentally bypass it.
+
 ## Mandatory isolation instead
 
 **Mandatory tenant isolation** means isolation is enforced by the platform rather than configured by the developer. Every workload is isolated by default, and multi-tenancy cannot be misconfigured away.
@@ -40,15 +52,44 @@ That has a few concrete meanings:
 - **Every tenant is its own boundary.** Customers, accounts, environments — each is held in its own isolation boundary by construction.
 - **New services inherit it.** A vertical added to the platform is isolated from day one, without re-implementing the mechanism.
 
+## How isolation can be made structural
+
+The phrase "enforced at the storage layer" deserves unpacking, because there are several mechanisms — and they can be combined.
+
+**Row-level security in the database.** Policy engines in modern databases filter rows based on the session's tenant context. Even a query with no tenant predicate returns only the caller's rows, because the database itself applies the predicate.
+
+**Per-tenant connection context.** The application sets the tenant context once per connection or transaction — derived from a verified identity, never from a request parameter — so every query in that session is scoped.
+
+**Separate storage per tenant.** For the highest isolation requirements, each tenant can have its own database or schema, with routing based on the verified identity.
+
+**Boundary enforcement in the platform layer.** A shared platform library or service mesh applies the tenant context, so a service that forgets cannot cause a leak; the call fails closed.
+
+**Cryptographic separation.** Encryption keys can be scoped per tenant, so even a storage-layer mistake produces ciphertext that cannot be decrypted across tenants.
+
+The strongest architectures combine several: row-level security as the default, per-tenant keys as a backstop, and a platform layer that refuses requests without a verified tenant context.
+
 ## Why it matters for regulated industries
 
 For finance, healthcare, and government, tenant isolation is not a feature request; it is a requirement. A tenancy leak in those sectors is a reportable incident with regulatory consequences.
+
+Privacy and data-protection regimes in many jurisdictions impose obligations to prevent unauthorized access to personal data. In healthcare, a cross-patient record is a clinical safety event; in financial services, it is a breach with regulatory reporting obligations.
 
 The usual compliance path is to demonstrate controls through policy, process, and testing. That is real work: policies to write, tests to run, evidence to assemble, auditors to satisfy.
 
 Mandatory isolation changes the nature of the evidence. Because isolation is architectural, compliance evidence is generated as a **side effect of normal operation** rather than assembled by hand before an audit. Every authorization decision is recorded with its evidence; compliance reporting becomes a query, not a project.
 
 That is the "compliance as a side effect" claim, and it is more than marketing. When the security property is structural, the audit trail that proves it is structural too.
+
+## Testing and proving isolation
+
+A claim of mandatory isolation should be testable. Useful evidence includes:
+
+- **Automated isolation tests** — attempting cross-tenant access through every API and confirming denial.
+- **Policy-as-code** — the isolation rules are versioned and reviewed like application code.
+- **Audit trails** that record the tenant boundary on every decision.
+- **Penetration tests** that specifically attempt cross-tenant reads through the application layer.
+
+An auditor should be able to see not just a policy document but the mechanism and the test results.
 
 ## The connection to authorization
 

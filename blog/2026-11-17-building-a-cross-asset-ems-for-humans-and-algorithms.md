@@ -16,6 +16,18 @@ An execution management system (EMS) has an unusual design brief: it must be usa
 
 <!-- truncate -->
 
+## What an EMS is — and what it is not
+
+The terminology in trading systems is worth untangling, because EMS, OMS, and order routers are often conflated.
+
+An **OMS (order management system)** is the system of record for orders and allocations — typically used on the buy side to manage the lifecycle of an order from decision to settlement, including compliance and allocation.
+
+An **EMS (execution management system)** is the trading workspace: it connects to broker and venue destinations, manages order routing and execution strategies, and provides market data and analytics. It is where traders — human and algorithmic — interact with the market.
+
+Those boundaries blur in modern platforms. An EMS often includes OMS-like capabilities, and the distinction matters less than whether the system covers the workflow end to end. What matters for this discussion is that the EMS is where **execution** happens — and where the interface between human traders and algorithms lives.
+
+The third category — **smart order routing** — sits alongside: given an order, the router chooses the venue that offers the best expected execution. An EMS typically embeds or connects to a router.
+
 ## Two kinds of user
 
 The human trader needs:
@@ -34,6 +46,20 @@ The algorithm — or the quant who maintains it — needs:
 
 Most systems are good for one and hostile to the other. A modern EMS has to be both.
 
+## What the human trader actually does in a day
+
+To see why the interface matters, consider a typical trading day.
+
+**Pre-open** — the trader reviews positions, overnight news, and upcoming events; checks risk utilisation; looks at market data and pre-market indications.
+
+**During the session** — the trader enters orders, monitors fills, adjusts prices and quantities, reacts to market moves, and handles exceptions like rejects or partial fills.
+
+**Cross-asset** — the trader may be managing positions across equities, futures, options, FX, and fixed income simultaneously. A single view of consolidated positions and risk is the difference between seeing the whole book and stitching it together from separate screens.
+
+**End of day** — positions are reconciled, P&L is confirmed, and reports are produced. If day P&L was live throughout the day, end-of-day is a confirmation rather than a discovery.
+
+The EMS is the workspace for all of that — and the quality of the workspace determines how much of the trader's attention goes to trading rather than to reconciling screens.
+
 ## Synchronous pre-trade risk
 
 The most important property both audiences share is that risk checks happen **before** the order leaves the building.
@@ -41,6 +67,16 @@ The most important property both audiences share is that risk checks happen **be
 Synchronous pre-trade risk means limits are enforced in the hot path — a fat-finger order, a runaway algorithm, or a position limit breach is stopped before it reaches a venue, not discovered after it clears.
 
 This is non-negotiable in professional trading. It is also a design constraint: a check in the hot path has to be fast enough not to become the bottleneck itself.
+
+The checks typically cover:
+
+- **Order validity** — price and quantity within bounds, instrument tradable.
+- **Position limits** — the order would not breach a limit for the desk, the trader, or the firm.
+- **Credit and counterparty limits** — the order stays within the risk extended to the counterparty.
+- **Restricted lists and compliance** — the instrument is not restricted, and the order complies with any applicable rules.
+- **Self-trade prevention** — the order does not cross the firm's own orders in a way that would create a wash trade.
+
+Enforcing those checks synchronously is what prevents a mistake from becoming a market event. The alternative — checking after execution — is a report, not a control.
 
 ## traderPRIME: cross-asset trading and execution
 
@@ -61,6 +97,14 @@ Its distinguishing claim is that the same platform serves the desk and the algor
 | **Day P&L** | Live, per-desk, per-trader P&L for management and compliance. |
 
 The broker connectivity point is worth highlighting: each connected broker becomes available to every desk on the platform, turning integration work into a shared asset rather than a per-desk project.
+
+## Broker connectivity as a shared asset
+
+In a typical firm, every desk that wants to trade through a new broker has to build an integration — a FIX session, connectivity to the broker's destination, mapping of order and execution fields. That work is repeated per desk, per broker.
+
+A platform with shared broker connectivity centralises the integration. Once a broker is connected, every desk can access it. Adding a broker becomes a platform task rather than a per-desk project.
+
+That matters commercially as well as technically: the firm can add liquidity destinations faster, and the cost of connectivity is amortised across desks.
 
 ## Market data as a shared dependency
 
@@ -83,7 +127,21 @@ Cross-asset trading adds a layer of complexity that single-asset systems do not 
 - Positions must consolidate across venues.
 - P&L must net across instruments.
 
-An EMS that treats each asset class as a separate system makes cross-asset risk and P&L a reporting exercise rather than a live fact.
+The instrument differences are substantial. An **equity** has an exchange order book and a standard trading calendar. A **futures contract** has a multiplier, an expiry, and margin. An **option** has a greeks profile and exercise mechanics. **FX** trades in currency pairs with its own conventions. **Fixed income** instruments carry duration and yield considerations.
+
+An EMS that treats each asset class as a separate system makes cross-asset risk and P&L a reporting exercise rather than a live fact. One that models instruments in a shared framework can compute a consolidated position and a consolidated risk limit in real time.
+
+## The algorithmic user
+
+Serving algorithms is a distinct design problem.
+
+**Latency and predictability.** An algorithm needs not just low average latency but **predictable** latency — tail latency matters as much as the mean. A platform that spikes under load is worse than one that is consistently slightly slower.
+
+**API stability.** An algorithm is code written against an API; breaking changes break strategies. A stable, versioned API is part of the contract.
+
+**Language support.** Quants write in the languages of quantitative finance — C++, C#, Java, Python, R. An API accessible from those languages, rather than requiring a rewrite into one language, is a practical requirement.
+
+**Order and execution semantics.** An algorithm needs precise, documented semantics for what an order acknowledgement means, what a fill looks like, and how order state changes are reported. Ambiguity is a source of bugs in automated strategies.
 
 ## The Sentin8 connection
 

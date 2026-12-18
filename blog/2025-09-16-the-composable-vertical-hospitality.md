@@ -16,6 +16,19 @@ A typical hotel group runs on a stack assembled over years: a property managemen
 
 <!-- truncate -->
 
+## A short tour of a hotel's typical stack
+
+To see why the patchwork is costly, it helps to know what the pieces are — and why each one exists.
+
+- **PMS (property management system)** — the system of record for reservations, rooms, rate plans, folios, and housekeeping.
+- **POS (point of sale)** — F&B and retail charges, typically posted to a room folio.
+- **Channel manager / distribution** — synchronises availability and rates to online travel agencies (OTAs).
+- **Metasearch** — the comparison sites where travel decisions often start.
+- **Loyalty platform** — earning and redemption rules.
+- **Upsell tools** — late checkout, room upgrades, and early check-in offers.
+
+Each is a real product category with a specialist vendor. The problem is not that any one of them is bad; it is that the **seams** between them carry the operational cost.
+
 ## The patchwork problem
 
 The integrations in a hospitality stack exist because no single vendor covered the whole property. The cost is the seams between them.
@@ -26,6 +39,15 @@ The integrations in a hospitality stack exist because no single vendor covered t
 - **Upsell as a side project.** Late checkout, room upgrades, and early check-in become integrations with third-party tools rather than product features.
 
 Each seam is a small problem; together they are the operational texture of running a hotel.
+
+The failure patterns are well known to anyone who has operated one:
+
+- **Inventory drift.** A room sold through an OTA does not immediately appear as unavailable in the PMS — or appears late. The result is an overbooking that surfaces at the front desk.
+- **Folio errors.** A POS charge fails to post, or posts twice. The guest discovers it on the folio at checkout.
+- **Loyalty disputes.** A member's points do not reflect a stay, or reflect the room rate only. Support staff spend time reconciling what the systems should agree on.
+- **Night audit friction.** The reconciliation between systems becomes a manual routine — often at 2am.
+
+The strategic cost is also real: the hotel cannot easily offer a unified guest experience when the systems holding that experience do not share a data model.
 
 ## One system of record
 
@@ -53,6 +75,19 @@ Hotel8 covers the core of what a property or group runs on:
 | **Loyalty** | Earning and burning across the full guest spend, not just rooms. |
 | **Guest upsell** | Built-in upsell flows that lift RevPAR per available room. |
 
+## Why event sourcing fits hospitality
+
+The event-sourced core is not a technical flourish; it matches how a hotel actually works.
+
+A hotel's day is a sequence of events: a reservation is created, a room is assigned, a guest checks in, a meal is charged to the folio, housekeeping completes the room, the guest checks out, the folio is settled. Each of those events has a time, an actor, and an effect on state.
+
+An event-sourced core records each one once. That gives the property:
+
+- **A single source of truth** for what happened and when.
+- **A natural audit trail** — every guest charge, every rate change, every room-status change is an event.
+- **Replayable state** — if a projection is wrong, rebuild it from the events.
+- **A foundation for new products** — a loyalty calculation, an upsell recommendation, or a revenue report reads the same event stream.
+
 ## Why a vertical, not a suite
 
 There is a difference between a vendor suite and a vertical.
@@ -60,6 +95,16 @@ There is a difference between a vendor suite and a vertical.
 A suite is several products sold together — often with different data models and integration layers between them. A vertical shares one core, one data model, and one event history. The capabilities are not just adjacent; they are composed.
 
 That is what makes "one vertical" more than a marketing phrase. The loyalty engine and the POS are not talking through an API; they are reading and writing the same event-sourced core. Overbooking is not mitigated by a sync job; it is prevented by a single inventory pool.
+
+## What "single inventory pool" means
+
+It is worth being precise about the availability claim, because it is the most commercially significant one.
+
+In a patchwork stack, availability lives in the PMS and is **synchronised** to channel managers, which sync onward to OTAs. Each sync is a copy with a delay. When two channels sell the last room within the same window, each believes it succeeded; the overbooking surfaces later.
+
+With a single inventory pool, every channel — the front desk, the website, each OTA, metasearch — reads and writes availability in the **same** pool. A sale commits against the pool immediately, and every other channel sees the new availability from the next event. There is no copy to drift.
+
+That is not a guarantee that overbooking is impossible — a channel can still misbehave — but it removes the systemic drift that the sync architecture creates.
 
 ## Who it is for
 

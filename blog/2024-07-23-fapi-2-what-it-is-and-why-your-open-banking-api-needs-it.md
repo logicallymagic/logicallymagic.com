@@ -22,13 +22,31 @@ FAPI is a security profile applied on top of OAuth 2.0 and OpenID Connect. It is
 
 The profile exists to close gaps in plain OAuth that are acceptable in low-risk contexts but dangerous in banking. It explicitly addresses attacks like authorization request tampering, authorization response tampering including code injection, state injection, and token request phishing.
 
+## The attacks FAPI is designed to stop
+
+It helps to understand FAPI by the threats it addresses. The FAPI 2.0 specification is explicit about them, and each maps to a concrete control.
+
+**Authorization request tampering.** Standard OAuth sends authorization parameters in a URL query string. In a browser, that URL can be modified — an attacker can inject parameters or redirect the user. FAPI requires a signed request object, so any tampering breaks the signature.
+
+**Authorization response tampering.** The authorization response — the code and state returned to the client — can likewise be intercepted or injected. FAPI protects it with JARM or an ID token acting as a detached signature over the response.
+
+**Code injection and state injection.** An attacker captures a legitimate code and state and injects them into a different session. PKCE binds the authorization code to a code verifier known only to the client, which stops code interception, and response integrity protection stops state injection.
+
+**Identity provider mix-up.** A client registered with multiple providers can be tricked into sending a code to the wrong token endpoint. Protection of the issuer identity in the response — via signed responses or JARM — lets the client verify it is talking to the provider it expects.
+
+**Token request phishing.** The client's token endpoint itself can be spoofed. Strong client authentication with keys that never leave the client — `private_key_jwt` or mTLS — means a phished token request yields nothing useful.
+
+**Access token phishing.** In plain OAuth, a stolen bearer token can be replayed by anyone. Sender-constrained tokens (DPoP or mTLS) make a stolen token useless without the corresponding key.
+
+The specification also notes a set of attacks that are out of scope or mitigated by the underlying specs — for example, session fixation is countered by not executing privileged actions in the authorization step itself, and JWKS handling is constrained to avoid key confusion.
+
 ## FAPI 1.0 vs FAPI 2.0
 
 FAPI has had two generations of security profiles.
 
-**FAPI 1.0** introduced the baseline and advanced profiles and established the core protections: sender-constrained access tokens, signed request objects, and protection of authorization responses. It remains widely deployed and is what many open banking standards are built on.
+**FAPI 1.0** introduced the baseline and advanced profiles and established the core protections: sender-constrained access tokens, signed request objects, and protection of authorization responses. It remains widely deployed and is what many open banking standards are built on. Its advanced profile relied heavily on mTLS and the hybrid flow, and its requirements were detailed and prescriptive.
 
-**FAPI 2.0** carries those protections forward into a simpler, more adaptable security profile. It is the target for new deployments and is referenced as the profile implementers should follow when building on OAuth 2.0 security best current practice.
+**FAPI 2.0** carries those protections forward into a simpler, more adaptable security profile. It is the target for new deployments and is referenced as the profile implementers should follow when building on OAuth 2.0 security best current practice. Its design is modular, and it supports modern mechanisms such as DPoP alongside mTLS.
 
 The OpenID Foundation describes FAPI's purpose precisely: to provide "specific implementation guidelines for security and interoperability" — a profile that can be applied to APIs in any market area that requires a higher level of security than standard OAuth or OpenID Connect.
 
@@ -62,7 +80,26 @@ Confidential clients must authenticate with a strong method — `private_key_jwt
 
 ### TLS and algorithm constraints
 
-FAPI sets minimum TLS versions and permitted cipher suites, and it constrains JWS algorithms. It requires PS256 or ES256, discourages RSASSA-PKCS1-v1_5, and prohibits `none`. For encryption it prohibits RSA1_5.
+FAPI sets minimum TLS versions and permitted cipher suites, and it constrains JWS algorithms. It requires PS256 or ES256, discourages RSASSA-PKCS1-v1_5, and prohibits `none`. For encryption it prohibits RSA1_5. It also constrains the cipher suites — for TLS below 1.3, only a small set of GCM suites is allowed, with adequate key lengths.
+
+## What a FAPI 2.0 flow looks like
+
+Walking through a typical flow makes the controls concrete:
+
+1. **Client metadata and keys.** The client is registered with a client ID, a JWKS or key material, a redirect URI, and permitted grant types.
+2. **PAR (optional but recommended).** The client sends the authorization request to the back-channel PAR endpoint — including the signed request object — and receives a `request_uri`.
+3. **Authorization.** The user is sent to the authorization endpoint with the `request_uri` (or a signed request object). The authorization server authenticates the user and obtains consent.
+4. **Authorization response.** The response is protected — through JARM or an ID token — and the client verifies its integrity and the issuer.
+5. **Token request.** The client authenticates with `private_key_jwt` or mTLS, sends the code and PKCE verifier, and receives a **sender-constrained** access token (DPoP-bound or certificate-bound).
+6. **Resource access.** Each call to the resource server presents the token plus a DPoP proof or the mTLS certificate, and the resource server verifies both.
+
+Every step has a corresponding control: signed requests, protected responses, PKCE, strong client authentication, and sender constraint.
+
+## Consent is a FAPI layer, not a FAPI feature
+
+It is important to be clear about what FAPI does not do. FAPI secures the *authorization* — who may call what, and how. It does not define *consent* — whether the customer agreed to share data, for which scope, and for how long.
+
+In open banking, the two are distinct but must be composed. A token can be perfectly sender-constrained and still exceed the customer's consent if scope is not checked. That is why open banking platforms pair a FAPI-conformant authorization server with a consent layer — authPRIME plus the Open Banking platform's consent management, for example.
 
 ## Why it matters for open banking
 
@@ -74,6 +111,8 @@ Meeting FAPI out of the box has practical advantages:
 - **It removes a certification detour.** Building to FAPI from the start avoids a 12–18 month remediation programme later.
 - **It supports dynamic client registration.** Partners can onboard through the standard DCR flow instead of an email thread with the security team.
 - **Edge cases are covered.** RP-initiated logout, back-channel logout, and token revocation are the details that decide whether an identity deployment survives a security review.
+
+The last point is often understated in planning. A proof of concept demonstrates the happy path; a security review tests logout, revocation, expired tokens, and malformed requests. FAPI and the surrounding standards specify behaviour for exactly those cases.
 
 ## How logically MAGIC covers FAPI
 

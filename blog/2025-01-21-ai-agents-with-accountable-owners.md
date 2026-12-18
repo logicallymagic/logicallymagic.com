@@ -40,11 +40,35 @@ No agent starts with write access. It starts in **shadow mode** — observing, p
 
 That design has a practical consequence: trust is not assumed, it is demonstrated. An agent proves itself on low-risk work before it is allowed to change a production configuration. The evidence for promotion is the agent's own recorded history — inputs, retrieved context, confidence, actions taken, and output.
 
+A useful way to picture the rungs:
+
+| Level | What the agent may do | What a human does |
+|---|---|---|
+| **Shadow** | Observe and propose, with no effect on state | Reviews proposals; nothing executes automatically |
+| **Assist** | Prepare and draft; the human performs the action | Approves every action |
+| **Conditional** | Execute low-risk actions within defined limits | Approves exceptions and high-risk steps |
+| **Autonomous** | Execute within the declared envelope | Owns the process and reviews outcomes |
+
+The promotion from one rung to the next is a decision by the named process owner, supported by the agent's record: how often it was right, what it did when uncertain, and whether it respected its limits. The autonomy level is itself a record — queryable and auditable.
+
+That matters because autonomy is not a single yes/no setting. A helpdesk agent that routes tickets is not the same risk as an agent that can approve changes to production. The rung-by-rung model lets an organisation grant the first without granting the second.
+
 ## What an auditor can reconstruct
 
 Automation that an auditor cannot explain is a liability. Serv8 records every agent decision with its input, retrieved context, confidence, actions taken, and output.
 
 An auditor can therefore explain why a ticket was closed or a change approved. Risky actions stop for a human: low confidence, high spend, or a high-risk production write all require human approval before the write.
+
+It is worth listing what "recorded" means, because the difference between an audit trail and a log file is whether it answers the questions a reviewer will ask:
+
+- **Who initiated** the action — the user or system that raised the request.
+- **Which agent** acted, and under **which process owner's binding**.
+- **What input** the agent saw, and what context it retrieved.
+- **What confidence** the agent had, and whether it met the threshold.
+- **What action** was taken, and whether human approval was required or obtained.
+- **What the outcome** was, and whether it deviated from the expectation.
+
+An auditor can then reconstruct a decision end to end. The alternative — prompt logs, screenshots, or a narrative policy — cannot answer "which agent acted for which owner, and was that owner's autonomy level sufficient for this action?"
 
 ## The fourteen FitSM processes
 
@@ -66,9 +90,34 @@ Serv8 implements the **fourteen FitSM processes** — service portfolio, service
 
 The vertical is a **system of record first** — API-first, row-level-security isolated, and event-driven — and an automation layer second. That ordering matters: the record is the foundation, the automation is what runs on top of it.
 
+## Why FitSM, and why Rust
+
+Two implementation choices in Serv8 are worth explaining, because they are deliberate.
+
+**FitSM** is a lightweight IT service management standard — a pragmatic subset of the ITIL framework — covering the processes that an organisation actually runs: service portfolio, service level, incident and request, problem, configuration, change, release, information security, and continual improvement. It is well-defined enough to be a specification and light enough to implement.
+
+**Rust** is the implementation language. For a system of record that is API-first, event-driven, and performance-sensitive, Rust offers memory safety without a garbage collector and predictable latency. The eleven services that make up Serv8 are Rust services.
+
+The combination matters: a lightweight standard is tractable to implement completely, and a systems language is a reasonable foundation for a service-management platform that agents operate.
+
+## Why the governance model fails closed
+
+The phrase "fails closed" appears throughout Serv8's design, and it is worth spelling out.
+
+A policy matrix that fails open treats missing information as permission: no explicit ban means allow. That is a reasonable choice for a low-stakes system and a dangerous one for production operations. An agent with an unregistered binding, an unclear owner, or confidence below threshold should not be treated as trustworthy by default.
+
+Serv8's matrix resolves every missing or uncertain condition to **deny or park** — the action does not proceed. That is what makes "accountable owners" more than a policy document: the absence of accountability is itself a blocking condition.
+
 ## The payoff
 
 The workload reduction is the point. Standard requests and routine triage target a **70–90% cut in manual handling**, leaving humans the exceptions, the approvals, and the improvement work.
+
+The targets break down across the process areas:
+
+- **Incident and service request:** triage, classification, and standard fulfilment are the highest-volume work — the place where human handling time is concentrated.
+- **Problem management:** recurring-incident clustering and known-error lookups are pattern-matching tasks an agent can do continuously.
+- **Change management:** blast-radius analysis and risk briefs before a human approves a change.
+- **Configuration (CMDB):** reconciling configuration items against discovery sources and flagging drift.
 
 But the strategic benefit is different. An organisation that can delegate routine operations to agents *without losing auditability* can scale its service management without scaling headcount — while still being able to answer every accountability question an auditor will ask.
 

@@ -70,16 +70,43 @@ This is a significant architectural commitment, but it pays off twice: it remove
 
 The post-quantum standards are known. Plan against them:
 
-- **FIPS 203 — ML-KEM** (key encapsulation, based on CRYSTALS-Kyber)
-- **FIPS 204 — ML-DSA** (digital signatures, based on CRYSTALS-Dilithium)
-- **FIPS 205 — SLH-DSA** (hash-based signatures, based on SPHINCS+)
-- **FN-DSA** (based on FALCON, when finalized)
+- **FIPS 203 — ML-KEM** (key encapsulation, based on CRYSTALS-Kyber). The primary standard for general encryption, with comparatively small keys and fast operation.
+- **FIPS 204 — ML-DSA** (digital signatures, based on CRYSTALS-Dilithium). The primary standard for digital signatures.
+- **FIPS 205 — SLH-DSA** (hash-based signatures, based on SPHINCS+). A backup signature method built on a different mathematical approach.
+- **FN-DSA** (based on FALCON, when finalized). The fourth signature standard, planned for a later release.
 
 Track certification and interoperability requirements relevant to your industry and auditors.
+
+A practical note on the standards: they are **final**, not drafts. NIST's message when releasing them was that organisations should begin integrating them immediately rather than waiting for future standards — the later algorithms are backups, not replacements.
 
 ### 7. Treat audit as required
 
 A transition you cannot verify is not a transition. Evidence-grade audit journaling lets you confirm which systems are using which algorithms, when, and for what. Plan for it.
+
+## A phased migration plan
+
+The checklist items are not a sequence of one-off tasks; they map onto a phased programme that typically spans several years.
+
+**Phase 1 — Discover (months 0–6).** Inventory asymmetric cryptography, identify long-lived data, and document the crypto-agility gaps. This is mostly analysis, and it is the phase most often skipped.
+
+**Phase 2 — Pilot (months 6–18).** Adopt hybrid key exchange in a contained environment. Test certificate chains and signature schemes with ML-KEM and ML-DSA. Measure performance and size impacts. Build the operational tooling to manage the change.
+
+**Phase 3 — Scale (months 18–36).** Roll out hybrid key exchange broadly, replace internal signing where feasible, and begin the certificate-authority migration. Update vendor contracts and hardware refresh cycles.
+
+**Phase 4 — Complete (months 36+).** Move to post-quantum-only where the risk profile warrants it, complete the retirement of classical algorithms where required, and confirm the migration through audit.
+
+The phases overlap in practice, and the exact timing depends on the organisation's risk profile and regulatory obligations. But the shape — discover, pilot, scale, complete — is the same for most enterprises.
+
+## Who is doing this already
+
+Post-quantum migration is not purely theoretical. Several communities have been moving:
+
+- **Government and national security** — agencies have published migration guidance and timelines for critical systems.
+- **Standards bodies** — NIST's standards are the foundation; other bodies are publishing profiles and testing programmes.
+- **Browser and TLS ecosystems** — hybrid key exchange has been deployed in mainstream TLS implementations, giving the internet a first practical exposure to post-quantum algorithms.
+- **Financial and critical infrastructure** — regulators have been signalling expectations for cryptographic inventory and migration planning.
+
+Watching those programmes is a useful way to calibrate your own timeline.
 
 ## Where platforms help
 
@@ -102,6 +129,8 @@ Because each Sentin8 vertical — Bank8, OpenFin8, Wallet8, Exchange8, Trade8, B
 - **Don't assume symmetric cryptography is the problem.** AES is manageable with larger keys; asymmetric is the sharp edge.
 - **Don't treat rotation as a fix.** Rotation shortens exposure; it does not remove static secrets.
 - **Don't treat this as an IT-only project.** It touches architecture, procurement, vendor contracts, and audit.
+- **Don't underestimate the size and performance impact.** Post-quantum keys and signatures are larger; handshake messages are bigger; some constrained hardware cannot accommodate them. Those are engineering problems to plan for, not surprises to discover late.
+- **Don't assume the migration is once and done.** Algorithms can be broken; crypto-agility is the ability to change again. A migration that leaves the platform just as rigid as before has solved only the current problem.
 
 ## Sources
 

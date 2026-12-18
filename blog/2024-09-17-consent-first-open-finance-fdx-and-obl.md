@@ -16,6 +16,16 @@ Supporting more data families across more jurisdictions is where architecture ma
 
 <!-- truncate -->
 
+## Why open finance is more than open banking
+
+The distinction is not just scope; it is a different kind of data.
+
+Banking data is transactions and balances — episodic, structured, and well-understood. Open finance adds **investments** (holdings, trades, valuations), **insurance** (policies, cover, claims), **pensions** (contributions, projected benefits), and **payroll** (income, employment details). Each has its own schema, its own consent sensitivities, and its own regulatory framework.
+
+That matters architecturally. A platform that models banking data as a special case will need a new data model for each new family. A platform that models **data families** as a general concept — each with a schema, a consent scope, and a set of providers — can add a family without rebuilding the consent and exchange machinery.
+
+For an institution, the strategic implication is that the open-banking platform you build is the foundation for everything that follows.
+
 ## The standards landscape
 
 Different markets have taken different paths, and the standards reflect that.
@@ -24,9 +34,21 @@ Different markets have taken different paths, and the standards reflect that.
 
 **OBL** — the Open Banking Limited standard used in the UK — has its own long-established read and write API conventions.
 
-Elsewhere, markets have their own implementations: **Open Finance Brasil** covers investments, insurance, and pensions across phases; the EU is moving toward an openFinance API framework; and Australia's **Consumer Data Right** is sector-agnostic by legislation.
+**Open Finance Brasil** covers investments, insurance, and pensions across phases. The EU's framework is moving toward an openFinance API standard, alongside PSD2-era open banking. Australia's **Consumer Data Right** is sector-agnostic by legislation, covering energy as well as banking.
 
 The direction of travel is consistent across all of them: structured APIs, explicit consent, and registered recipients. The details differ — which is exactly what makes a shared architecture valuable.
+
+## What a jurisdiction adapter actually adapts
+
+Calling a market "an adapter" glosses over what differs between standards. A useful way to think about it is as a profile of differences:
+
+- **Message shapes.** FDX uses a REST-JSON model organised around resources; OBL uses different endpoint paths and payload structures for read and write APIs.
+- **Authentication.** FAPI profiles differ between markets — some rely heavily on mTLS, others on DPoP.
+- **Registration and directory.** Each framework has its own process for registering a third party and publishing which providers exist.
+- **Data schemas.** Account types, transaction categories, and data fields differ by market and by standard version.
+- **Consent mechanics.** How consent is created, what it contains, whether it can be refreshed, and how revocation is signalled.
+
+An adapter that only translates endpoints but ignores the schema and consent differences produces a superficial compatibility. A proper profile captures all of these, and the shared kernel enforces the invariants that must hold everywhere — consent validity, scope limits, data minimization, audit.
 
 ## Consent first — structurally
 
@@ -41,6 +63,18 @@ A consent-first architecture enforces several things at once:
 
 That last point is worth dwelling on. Many data-access implementations hand back the full record and rely on the caller to ask only for what it needs. Consent-first means the provider never sends more than the granted scope, so minimization is enforced rather than promised.
 
+## Why two ledgers?
+
+The "two ledgers" design is worth explaining, because it is a deliberate security decision.
+
+A consent relationship has two sides: the **provider** — the institution that holds the data — and the **recipient** — the third party that consumes it. Each side needs a record of the consent: the provider to enforce it, the recipient to know what it may access.
+
+A naive design puts both records in the same table, or lets one side read the other's data. That creates a cross-tenant path: a bug in one side could expose the other's records.
+
+Keeping the provider's grant ledger and the recipient's consent registry in **separate tenants** means there is no SQL that joins them. Each side sees only its own record. The two are reconciled through the protocol — a request carries the consent reference, and each side validates against its own ledger.
+
+That is what "no cross-tenant SQL ever" means in practice.
+
 ## One kernel, many jurisdictions
 
 The temptation, when supporting multiple markets, is to build each jurisdiction's integration separately. That creates forks: separate code paths, separate bugs, separate security reviews.
@@ -48,6 +82,8 @@ The temptation, when supporting multiple markets, is to build each jurisdiction'
 An adapter architecture avoids that. The entire implementation lives in a shared kernel — `openfin8-core` in the case of **OpenFin8** — and each jurisdiction adapter contributes only its profile and registration data. Adding a market becomes configuration, not a port.
 
 That matters because the standards themselves change. A new FDX version, an updated OBL specification, a new regulator requirement — each is a profile change in one place, applied consistently across every deployment.
+
+There is a security dimension too. In a forked codebase, a fix to the consent check has to be applied to every fork — and one will be missed. In a single kernel, the invariant is fixed once and holds everywhere.
 
 ## Data families as the roadmap
 

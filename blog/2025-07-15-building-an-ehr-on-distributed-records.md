@@ -29,6 +29,18 @@ The symptoms are familiar:
 
 The root cause is architectural: a record designed for one organization cannot easily serve a network of them.
 
+## The interoperability standards that matter
+
+Healthcare is not short of standards. Any distributed record has to speak the ones that participants actually use — and the landscape is worth knowing.
+
+**HL7 FHIR** (Fast Healthcare Interoperability Resources) is the dominant modern standard for exchanging healthcare data. It defines a set of **resources** — `Patient`, `Practitioner`, `Observation`, `MedicationRequest`, `DiagnosticReport`, `Condition`, and many more — and access patterns over a RESTful API, with XML and JSON representations. FHIR is now at Release 5, and its adoption is broad across clinics, hospitals, labs, and national programmes.
+
+**HL7 v2** remains widespread for messaging between systems, particularly in hospital environments, and will coexist with FHIR for a long time. A distributed record has to handle both.
+
+**DICOM** covers medical imaging. **ICD** and **SNOMED CT** cover diagnoses and clinical terminology; **LOINC** covers lab observations. A useful record links data to these terminologies so that a lab result means the same thing across providers.
+
+For a distributed record, FHIR is the natural integration surface: resources give a shared vocabulary, the REST API gives a consistent access model, and the resource references (`Patient`, `Encounter`, `Organization`) naturally express the relationships care actually has.
+
 ## What a distributed record means
 
 A distributed healthcare record treats the patient's history as a shared, coherent resource that multiple participants read and write — without forcing everyone through one central bottleneck.
@@ -42,6 +54,18 @@ That implies several properties:
 
 In other words: the record is infrastructure, and the products are applications on top of it.
 
+## Identity and consent are the hard parts
+
+Architecture diagrams make distribution look easy. Two problems are genuinely hard in healthcare: **identity** and **consent**.
+
+**Identity.** A patient may appear in multiple systems under different identifiers, names, and dates of birth. Matching records across participants — patient identity resolution — is a real engineering and safety problem. Linking the wrong records is not a data-quality bug; it is a clinical risk.
+
+A distributed record needs an identifier strategy that is stable across participants, with careful matching rules and human review for ambiguous cases.
+
+**Consent.** Who may access a patient's record, and under what conditions, is regulated differently across jurisdictions. Some systems rely on patient consent for sharing; others operate under implied consent for treatment; mental-health and substance-use records often have additional protections.
+
+A distributed record has to make consent a first-class part of access — not an afterthought — so that access can be granted, restricted, and audited per patient and per category of data.
+
 ## Launching products on one record
 
 Once the record is shared, the interesting question becomes what you can build on it.
@@ -50,13 +74,30 @@ A telehealth service, a remote-monitoring programme, a specialized clinic — ea
 
 That is a meaningful change for institutions. Instead of each new service being a separate records project, it becomes a product on a common platform.
 
-## Interoperability as a starting point
+It also changes the economics of partnership. In many healthcare organizations, interoperability is a programme: interfaces to build, standards to map, partners to connect. A distributed record that already speaks the ecosystem means partnership deals move from legal review to production quickly, because the technical work is largely done.
 
-In many healthcare organizations, interoperability is a programme: interfaces to build, standards to map, partners to connect.
+## The privacy and regulatory environment
 
-A distributed record makes interoperability the starting position. A patient record that already speaks to the ecosystem means partnership deals move from legal review to production quickly, because the technical work is largely done.
+Healthcare data is governed by the strictest privacy regimes in any sector, and those rules shape what a distributed record must do.
 
-This matters for the commercial side too: healthcare partnerships often stall on integration cost. Removing that cost changes the economics of collaborating.
+In the United States, **HIPAA** sets privacy and security requirements for protected health information, with rules governing how data can be used and disclosed. In Canada, provincial health privacy legislation governs the same territory. In the European Union, the **GDPR** treats health data as a special category with heightened protections. In Australia, the **My Health Records Act** and related privacy law apply.
+
+The practical requirements these impose are consistent:
+
+- **Access controls** that limit who can see which records, and for what purpose.
+- **Audit trails** that record who accessed what, and when — for both clinical and regulatory oversight.
+- **Data minimization** — sharing only the data required for the purpose.
+- **Breach notification** obligations when data is improperly accessed.
+
+That is why the "mandatory tenant isolation" and "complete audit trail" properties that Health8 inherits from Sentin8 are not optional features in healthcare — they map directly to regulatory obligations.
+
+## The delivery layer
+
+A distributed record is infrastructure, but healthcare organizations care about the products they deliver on top of it.
+
+A delivery layer lets new services — telehealth, remote monitoring, specialised clinics, care coordination — run on the shared record. The record supplies the patient's history and the access model; the delivery layer supplies the workflow.
+
+That separation matters because it changes the cost of launching a new service. Instead of a new records project, the new service is a product on a platform that already has the patient and the data.
 
 ## Production, not theory
 

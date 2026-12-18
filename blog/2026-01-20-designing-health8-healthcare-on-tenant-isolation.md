@@ -23,13 +23,25 @@ Every industry says its data is sensitive. Healthcare's sensitivity is categoric
 - **The failure mode is silent.** A tenancy leak is not a crash; it is one patient's record appearing in another's chart.
 - **Audit is continuous**, not annual. Regulators and institutions need to know who accessed what, when.
 
-Most platforms approximate this with access controls, tenant filters, and logging. Health8 is being designed so those properties are facts about the architecture.
+The regulatory environment makes this concrete. In the United States, **HIPAA** sets privacy and security requirements for protected health information, including rules on who may access records and for what purpose. In Canada, provincial health privacy legislation governs the same territory. In the EU, the **GDPR** treats health data as a special category with heightened protections.
+
+Those regimes share a set of requirements that any healthcare platform must meet:
+
+- **Purpose-limited access** — data may be used only for the purpose for which it was collected.
+- **Minimum necessary access** — users see only the data they need.
+- **Access auditing** — a record of who accessed what, and when.
+- **Breach notification** — obligations when data is improperly accessed.
+- **Consent management** — where consent is the legal basis, it must be captured and honoured.
+
+Most platforms approximate these with access controls, tenant filters, and logging. Health8 is being designed so those properties are facts about the architecture — and therefore easier to evidence to a regulator.
 
 ## Design status is an opportunity
 
 Health8 is the **eighth vertical of the Sentin8 platform and is currently in design**. That status is unusual in a portfolio and worth being explicit about: the vertical is not yet in production, and early partners can shape scope, integrations, and the rollout roadmap directly with the team.
 
 For organizations already running other Sentin8 verticals, the design goal is consistency: healthcare workflows with the same identity plane, policy engine, and audit store — one security review, many products.
+
+Being in design also means the architecture can be shaped by the actual regulatory and clinical requirements of the target market, rather than retrofitted. Consent models, interoperability standards, and audit expectations are being incorporated from the start.
 
 ## The architectural foundations
 
@@ -56,6 +68,29 @@ In an architecture with mandatory tenant isolation, the database cannot return a
 
 That is the difference between a control that works when implemented correctly and a control that works by construction.
 
+### What the isolation boundary covers
+
+It is worth being concrete about what the boundary must protect in a healthcare platform:
+
+- **Patient records** — identity, history, diagnoses, medications, observations.
+- **Clinical documents** — notes, reports, imaging metadata.
+- **Consent records** — who has agreed to what, and for which purpose.
+- **Integration connections** — the credentials and mappings to external systems.
+- **Audit logs themselves** — an audit trail that can be altered is not an audit trail.
+
+In a platform with mandatory isolation, each of these is scoped to the tenant boundary by the substrate, not by application code. A service that mishandles one cannot expose another patient's data.
+
+### What "live authorization" means for clinicians
+
+For a healthcare platform, authorization is continuously changing. Consider the cases:
+
+- A clinician's access ends when their shift or their contract ends.
+- A referral is closed, and access should be withdrawn.
+- A patient revokes consent for a third-party sharing arrangement.
+- An emergency access is granted for a limited window, and then expires.
+
+Live authorization means each of these takes effect immediately — not at the next token refresh, and not in a batch update the next morning.
+
 ## Audit as a clinical requirement
 
 Clinical care generates questions that demand an audit trail:
@@ -63,17 +98,31 @@ Clinical care generates questions that demand an audit trail:
 - Who accessed this patient's record, and when?
 - Who changed this prescription?
 - Who approved this integration's data access?
+- Which clinician viewed the record outside the treatment relationship?
 
 An evidence-grade audit trail turns those questions into queries rather than investigations. And because authorization decisions are recorded with their evidence, compliance reporting becomes a byproduct of normal operation rather than an annual project.
+
+### Why "evidence-grade" matters
+
+A log file is not an audit trail. The difference is whether the record can be trusted:
+
+- **Complete** — every relevant action is recorded, not a sample.
+- **Tamper-evident** — an auditor can tell if a record was altered or deleted.
+- **Attributable** — each record identifies the actor, the action, and the context.
+- **Retained** — the retention period matches the regulatory requirement.
+- **Queryable** — the record can be searched by patient, clinician, date, or purpose.
+
+Those properties are what regulators expect when they ask "show us who accessed this record." In a platform where audit is generated by the substrate, they are a byproduct rather than a project.
 
 ## What is still open
 
 Because the vertical is in design, some questions are genuinely open and worth asking early:
 
-- **Interoperability standards** — HL7 FHIR and other health data standards are the natural integration surface.
-- **Consent models** — patient consent for data sharing has distinct legal requirements by jurisdiction.
+- **Interoperability standards** — HL7 FHIR and other health data standards are the natural integration surface; FHIR R5 is the current major release.
+- **Consent models** — patient consent for data sharing has distinct legal requirements by jurisdiction; some rely on consent as the basis for sharing, others on implied consent for treatment.
 - **Clinical workflows** — which specialties and workflows the first releases cover.
 - **Integration partners** — existing EHRs, labs, and imaging systems in the target market.
+- **Data residency** — where patient data must be stored and processed, which may vary by jurisdiction and by institution.
 
 Early partners can contribute directly to these decisions.
 

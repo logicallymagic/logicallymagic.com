@@ -48,6 +48,33 @@ Two patterns carry the architecture.
 
 Together they make **recovery** a first-class property: after a failure, a service's state is rebuilt from the event log rather than guessed at.
 
+## What an event looks like
+
+An event is an immutable record of something that happened, expressed in business terms:
+
+- `OrderAccepted` — the order passed pre-trade checks.
+- `OrderRouted` — the order was sent to a venue.
+- `ExecutionReceived` — a fill arrived from the venue.
+- `OrderCancelled` — the order was cancelled, with a reason.
+
+Each event carries an order identifier, a sequence number, a timestamp, and the data the change requires. Events are ordered per aggregate — per order — so replaying them produces exactly the same state.
+
+The design rule is that events describe **facts**, not commands. A command says "cancel this order"; the event says "order was cancelled." The distinction matters because an event is a historical fact that cannot be invalidated — a later cancellation of a cancellation is another event, not an edit.
+
+## Why a functional database
+
+brokerPRIME is backed by a **functional database** — a store oriented around immutable data and persisted functions rather than in-place row updates. That aligns naturally with event sourcing: appending events is cheap, and derived state is a function of the event history.
+
+It is not the only way to build an event store; a relational database with an append-only table can serve the same purpose. The point is that the storage model should fit the data model rather than fight it.
+
+## Idempotency and exactly-once effects
+
+In a message-driven system, messages can be delivered more than once. A broker might redeliver an event after a timeout even though the consumer already processed it.
+
+The system must therefore be **idempotent**: processing the same event twice produces the same state. The usual mechanism is an event sequence number or unique event ID recorded with the state change, so a duplicate is detected and ignored.
+
+That is what allows the system to promise **exactly-once effects** without pretending that exactly-once delivery exists. The effect is applied once; duplicate deliveries are harmless.
+
 ## What "self-healing" means in practice
 
 "Self-healing" is often used loosely; in brokerPRIME it refers to concrete behaviours:
@@ -56,8 +83,20 @@ Together they make **recovery** a first-class property: after a failure, a servi
 - **Event replay** — a recovered service rebuilds state from its event history.
 - **Decoupled failover** — a restarted service does not block producers, because messages wait in the stream.
 - **Elasticity** — capacity for busy services is added without scaling the whole platform.
+- **Circuit breaking** — a failing downstream is isolated so the rest of the system keeps working.
+- **Backpressure** — a slow consumer signals the producer to slow down rather than dropping messages.
 
 The result is a brokerage core designed for zero downtime — where degraded components recover in the background rather than stopping the business.
+
+## Recovery is a designed-in property
+
+The interesting difference is not that failures are prevented — they are not — but that recovery is a designed-in property rather than an operational improvisation.
+
+In a mutable-state system, after a failure the first question is "what state is the system in?" The answer requires checking what was written, what was acknowledged, and what was lost — and often there is no definitive answer.
+
+With event sourcing, after a failure the service replays its event history and arrives at a state that is known, consistent, and identical to the state it had before. There is no ambiguity to resolve.
+
+That is why event sourcing is worth the complexity in a domain like brokerage: the recovery story is not an afterthought, it is the architecture.
 
 ## Why this matters for markets
 
@@ -80,9 +119,30 @@ brokerPRIME is part of the **PRIME suite** for capital markets, alongside:
 
 The suite shares a philosophy: capital markets software has the strictest latency, correctness, and regulatory requirements of any industry, and building here sets the standard for everything else.
 
+## The CQRS read side
+
+CQRS is often described only in terms of separation, but the read side has its own design considerations.
+
+A **projection** is a read model built by consuming events. Different projections serve different purposes: an order-status view for the trading desk, a position view for risk, a reporting view for compliance. Each is built from the same event stream but optimised for its own query pattern.
+
+The trade-offs are real:
+
+- **Eventually consistent.** A projection lags the event stream by milliseconds. Most brokerage views tolerate that; the authoritative order state is the event log.
+- **Rebuild cost.** A new projection can be built by replaying the full history — which is a feature, not a bug, since it allows new read models without changing the write side.
+- **Projection drift.** If a projection has a bug, the fix is to replay it rather than to patch the data. That is a much cleaner operational story than "fix the rows."
+
+That last property is worth highlighting. In a mutable system, fixing a projection bug means writing a data-correction script — with all the risk that implies. In an event-sourced system, the fix is a code change followed by a replay, and the result is deterministic.
+
 ## A note on trade-offs
 
 Microservices and event sourcing are not free. They add operational complexity — distributed tracing, message ordering, schema evolution, projection rebuilding. A team adopting brokerPRIME should be prepared to operate an event-sourced system.
+
+There are real costs to acknowledge:
+
+- **Event schema evolution.** Events are immutable, so changing the schema of an event requires a strategy — versioning events, upcasting old versions on read, or adding new event types.
+- **Message ordering.** Events for one order must be processed in order; across orders, concurrency is fine. Designing the partitioning to make that work is part of the platform.
+- **Observability.** Tracing a request across services needs correlation IDs and tooling that a monolith does not require.
+- **Operational discipline.** Replays, projection rebuilds, and dead-letter handling are procedures the team has to own.
 
 The trade-off is deliberate: complexity in the platform, in exchange for resilience, elasticity, and auditability in the business.
 

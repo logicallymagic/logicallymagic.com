@@ -20,6 +20,20 @@ Open banking requires an institution to share a customer's financial data with r
 
 That is the minimum. The interesting question is what happens when you build those rails well.
 
+## The history: screen scraping was the first open banking
+
+It is worth remembering why open banking exists. Before consented APIs, data-sharing happened by **screen scraping**: a customer gave a third-party app their online banking username and password; the app logged in on their behalf and scraped the statements.
+
+Screen scraping works, which is why it became widespread. It is also adversarial:
+
+- The customer gives away their credentials — the third party can do anything the customer can do.
+- The bank sees automated traffic that looks like an attack, and defends against it.
+- Access is brittle: whenever the bank changes its login page, the scraper breaks.
+- Consumers can rarely see or revoke what they shared.
+- There is no standard for what data is returned or how.
+
+Open banking replaced that with a consent-based API: the customer never shares their credentials, access is scoped to the data they approve, and it can be revoked.
+
 ## Why it becomes a revenue line
 
 Three things change once you have a proper consent and data-exchange layer.
@@ -29,6 +43,34 @@ Three things change once you have a proper consent and data-exchange layer.
 **You can partner rather than compete.** A fintech that can build on your API instead of screen-scraping your customer's credentials is a partner you can bill, co-market with, and integrate with. Screen scraping is adversarial; an API relationship is commercial.
 
 **You can reduce cost at the same time.** Consent-based APIs are cheaper to operate than the operational burden of handling credential-sharing disputes, fraud claims, and data-access complaints. The same investment that creates a product line also removes a cost.
+
+There is a fourth, quieter benefit: **a better customer experience**. A customer who can see all their accounts in one place — including accounts at other institutions — is more engaged with their primary bank, not less. The institutions that embrace data access tend to be the ones customers consolidate around.
+
+## What the data is actually used for
+
+The revenue isn't hypothetical; it comes from concrete use cases that third parties already build:
+
+- **Account aggregation and personal finance management** — a complete view of a customer's finances across institutions.
+- **Lending and credit assessment** — verifying income and cash flow with consented data instead of paper statements.
+- **Payments initiation** — paying from a bank account directly, with the bank's approval, rather than through cards.
+- **Accounting and tax** — feeding reconciled transaction data into accounting software.
+- **Identity and verification** — confirming a customer's account ownership and details.
+
+Each is a service a partner sells. The institution supplying the rails is in a position to share in that value — through partner agreements, premium data products, or simply through the retention that comes from being the bank customers connect to.
+
+## How consent works in practice
+
+A consent-based model has several moving parts, and getting them right is what separates a compliant endpoint from a product.
+
+**The consent grant.** The customer explicitly approves sharing specific data — accounts, fields, time period — with a specific registered recipient. The grant is recorded with its scope and expiry.
+
+**The recipient registry.** Every third party must be registered and known. The institution knows who is allowed to ask, under what terms, and can suspend or remove a recipient that abuses the privilege.
+
+**Revocation.** The customer can withdraw consent at any time. Crucially, revocation takes effect on the very next call — not at the end of a billing cycle.
+
+**Data minimization.** The response contains only the data the consent covers. A partner that asked for balances does not get full transaction history.
+
+**Audit.** Every access is recorded: who requested what, under which consent, and when.
 
 ## What a proper platform looks like
 
@@ -51,6 +93,26 @@ Open banking standards differ by market: FDX in North America, the Open Banking 
 The **Financial Data Exchange (FDX)** is a leading technical standards body for open finance, with broad membership across banks, fintechs, and consumer advocates. Its API standard defines the common data-sharing interface used across North America; it has been releasing versions on a regular cadence and is expanding beyond banking data into adjacent data families such as payroll.
 
 Other markets have their own long-established standards, and the direction of travel is consistent: structured APIs, explicit consent, and registered recipients.
+
+A few of the major frameworks, and why they differ:
+
+| Market | Standard | Notable characteristics |
+|---|---|---|
+| Canada / US | **FDX API** | Industry-led standard with broad membership; read and write APIs; expanding beyond banking |
+| United Kingdom | **OBL Read/Write API** | Established since the UK's open banking rollout; a reference implementation many markets studied |
+| EU | **Berlin Group openFinance** | A framework of APIs adopted by many European banks |
+| Brazil | **Open Finance Brasil** | Phased expansion from banking into investments, insurance, and pensions |
+| Australia | **Consumer Data Right** | Sector-agnostic by legislation, covering energy and other sectors as well as banking |
+
+## What regulation is doing
+
+Governments have been moving from industry-led standards to legislated frameworks.
+
+In the US, open banking is developing through market standards (FDX) alongside regulatory activity at the Consumer Financial Protection Bureau. In the EU, the revised Payment Services Directive (PSD2) opened banking data to third parties, with a further open-finance proposal extending the model to broader financial data. In the UK, the open banking framework is transitioning to a new entity to oversee open finance and smart data. In Canada, the federal government has been developing a **consumer-driven banking** framework — legislation to formalize consumer data access across the financial sector.
+
+The common direction is the same everywhere: consumers get a right to access and share their own financial data, through regulated, consented, standards-based APIs.
+
+For an institution, that means the question is not whether to build data-access capability, but whether to build it as a compliance checkbox or as a platform.
 
 ## How logically MAGIC approaches it
 
