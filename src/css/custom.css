@@ -42,8 +42,23 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ---------- Navbar ---------- */
+/* ---------- Navbar ----------
+   NOTE: do NOT put backdrop-filter on .navbar itself. It makes the navbar a
+   containing block for position:fixed descendants, and the mobile sidebar
+   (.navbar-sidebar) lives inside it — its height collapses to the 68px navbar
+   and the menu items become invisible. Blur a ::before pseudo-element instead.
+   ---------------------------------------------------------------- */
 .navbar {
+  background-color: transparent;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--ifm-navbar-background-color);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
 }

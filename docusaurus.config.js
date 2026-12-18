@@ -45,6 +45,7 @@ const config = {
           blogDescription:
             'Insights on capital markets, post-quantum security, applied AI, and building enterprise in the 5th Dimension.',
           postsPerPage: 10,
+          blogSidebarCount: 'ALL',
           showReadingTime: true,
           feedOptions: {
             type: ['rss', 'atom'],
