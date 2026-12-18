@@ -138,3 +138,6 @@ That is the last piece: when the system of record is machine-readable, agents ca
 - Serv8 documentation: [Serv8 — AI-driven IT service management](/products/sentin8-platform/serv8)
 - Serv8 site: [serv.sentin8.dev](https://serv.sentin8.dev/)
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Serv8 source on GitHub: [github.com/serv-8/serv8](https://github.com/serv-8/serv8)

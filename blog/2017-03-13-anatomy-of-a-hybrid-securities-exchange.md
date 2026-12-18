@@ -87,3 +87,7 @@ Operating a hybrid venue is not the same job as operating a traditional one:
 - Related: [chainPRIME: Multi-Asset Translation Layer](/blog/chainprime-multi-asset-translation-layer)
 - Related: [securitiesPRIME: Clearing in Near Real Time](/blog/securitiesprime-instant-clearing)
 - Related: [Anatomy of a Matching Engine](/blog/anatomy-of-a-matching-engine)
+- Exchange8 website: [exchange8.dev](https://exchange8.dev/)
+- Exchange8 source on GitHub: [github.com/Exchange8-dev/exchange8](https://github.com/Exchange8-dev/exchange8)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

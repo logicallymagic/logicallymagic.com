@@ -128,3 +128,6 @@ For organizations evaluating a distributed record platform:
 - iEHR documentation: [iEHR — a distributed healthcare platform](/products/ai/iehr)
 - iEHR site: [iehr.ai](https://www.iehr.ai/)
 - Health8 documentation: [Health8 — healthcare](/products/sentin8-platform/health8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- iEHR source on GitHub: [github.com/iehr-ai](https://github.com/iehr-ai)

@@ -118,3 +118,5 @@ The quantum computer may be years away. The data it will decrypt is being captur
 - NIST, *What Is Post-Quantum Cryptography?*
 - FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)

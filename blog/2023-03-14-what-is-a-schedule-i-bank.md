@@ -133,3 +133,7 @@ The schedule system is ultimately a map of ownership and legal form. Once you kn
 - OSFI, *Service Standards and Fees*
 - Portfolio+, *What Is a Schedule I Bank?* (September 2022)
 - Portfolio+, *How Do You Open a Bank in Canada?* (August 2022)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Bank8 website: [bank8.dev](https://bank8.dev/)
+- Bank8 source on GitHub: [github.com/Bank8-dev/bank8](https://github.com/Bank8-dev/bank8)

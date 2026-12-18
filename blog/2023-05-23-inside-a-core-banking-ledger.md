@@ -152,3 +152,7 @@ The practical claim is simple: a core ledger should be the part of your stack yo
 - *Accounting* — the double-entry convention and why transactions sum to zero
 - Bank8 product documentation: [Bank8 — banking, payments & Open Banking](/products/sentin8-platform/bank8)
 - Sentin8 platform documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Bank8 website: [bank8.dev](https://bank8.dev/)
+- Ledger source on GitHub: [github.com/Bank8-dev/bank8-ledger](https://github.com/Bank8-dev/bank8-ledger)

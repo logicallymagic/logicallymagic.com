@@ -119,3 +119,7 @@ ISO 20022 is a shared way to describe financial messages, designed so that data 
 - ISO 20022, *What is ISO 20022* — message definitions, repository, development and maintenance
 - ISO 20022 message catalogue and financial repository
 - Bank8 documentation: [Bank8 — banking, payments & Open Banking](/products/sentin8-platform/bank8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Bank8 website: [bank8.dev](https://bank8.dev/)
+- Payments source on GitHub: [github.com/Bank8-dev/bank8-payments](https://github.com/Bank8-dev/bank8-payments)

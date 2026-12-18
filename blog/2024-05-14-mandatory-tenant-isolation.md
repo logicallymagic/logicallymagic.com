@@ -122,3 +122,5 @@ If the answer is "the platform prevents the mistake from crossing a tenant bound
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
 - Sentin8 Platform overview: [Sentin8 Platform](/products/sentin8-platform)
 - Related: [Why We Removed Every Static Secret from the Platform](/blog/why-we-removed-every-static-secret)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)

@@ -138,3 +138,5 @@ Because each Sentin8 vertical — Bank8, OpenFin8, Wallet8, Exchange8, Trade8, B
 - FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
 - Related: [Post-Quantum Cryptography: Getting Ready Before You Must](/blog/post-quantum-cryptography-getting-ready)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)

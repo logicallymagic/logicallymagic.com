@@ -86,3 +86,7 @@ All of it runs on Apple/iOS, Windows, Linux and Android, on Intel/ARM, 64-bit/32
 - Product documentation: [traderPRIME — AI-assisted ultra-low-latency cross-asset trading](/products/capital-markets/traderprime)
 - Related: [40 Billion Market Data Messages a Day](/blog/designing-for-forty-billion-market-data-messages)
 - Related: [Ultra-Low-Latency Cross-Asset APIs](/blog/ultra-low-latency-cross-asset-apis)
+- Trade8 website: [trade8.dev](https://trade8.dev/)
+- Trade8 source on GitHub: [github.com/Trade8-dev/trade8](https://github.com/Trade8-dev/trade8)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

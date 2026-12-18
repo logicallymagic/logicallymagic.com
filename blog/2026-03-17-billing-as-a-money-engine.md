@@ -127,3 +127,6 @@ The case for a money-engine approach is that you get the hard parts — ledger, 
 - Bill8 documentation: [Bill8 — billing & payments for platforms](/products/sentin8-platform/bill8)
 - Bill8 site: [bill8.dev](https://bill8.dev/)
 - Related: [Inside a Core Banking Ledger: Why Money Never Edits](/blog/inside-a-core-banking-ledger)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Bill8 source on GitHub: [github.com/commerce8/bill8](https://github.com/commerce8/bill8)

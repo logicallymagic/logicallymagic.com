@@ -125,3 +125,5 @@ The verticals built on the platform — Bank8, OpenFin8, Wallet8, Exchange8, Tra
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
 - Sentin8 Platform overview: [Sentin8 Platform](/products/sentin8-platform)
 - Related: [Post-Quantum Cryptography: Getting Ready Before You Must](/blog/post-quantum-cryptography-getting-ready)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)

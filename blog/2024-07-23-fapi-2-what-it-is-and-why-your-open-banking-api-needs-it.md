@@ -137,3 +137,5 @@ If you are building an open banking API from scratch, a practical sequence is:
 - OpenID Foundation, *Financial-grade API* working group specifications
 - authPRIME documentation: [authPRIME — OAuth 2.0 / OIDC authorization server](/products/ai/authprime)
 - Open Banking platform: [Open Banking AI Data Access Platform](/products/ai/openbanking)
+- authPRIME docs: [sentin8.dev/docs/services/auth](https://sentin8.dev/docs/services/auth/)
+- authPRIME source on GitHub: [github.com/Sentin8/sentin8-auth](https://github.com/Sentin8/sentin8-auth)

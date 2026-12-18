@@ -154,3 +154,6 @@ If you are considering an email platform:
 - IETF, *RFC 8620 — The JSON Meta Application Protocol (JMAP)* (July 2019)
 - Email8 documentation: [Email8 — modern email infrastructure](/products/sentin8-platform/email8)
 - Email8 site: [email8.dev](https://email8.dev/)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Email8 source on GitHub: [github.com/Email8-dev/email8](https://github.com/Email8-dev/email8)

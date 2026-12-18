@@ -130,3 +130,5 @@ The shared trait is that each product answers a question its users are already a
 - iReal.Ai documentation: [iReal.Ai — predictive real estate AI](/products/ai/ireal)
 - Partner site: [ireal.ca](https://ireal.ca)
 - AI & Applied Intelligence overview: [AI & Applied Intelligence](/products/ai)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

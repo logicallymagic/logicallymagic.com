@@ -167,3 +167,7 @@ That is why a wallet has to be evaluated on its design as well as its protocol c
 - OpenID Foundation, *OpenID for Verifiable Presentations 1.0*
 - ISO/IEC 18013-5 (mDL / mdoc); IETF SD-JWT VC
 - Wallet8 documentation: [Wallet8 — the digital wallet vertical](/products/sentin8-platform/wallet8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Wallet8 website: [wallet8.dev](https://wallet8.dev/)
+- Wallet8 source on GitHub: [github.com/Wallet8-dev/wallet8](https://github.com/Wallet8-dev/wallet8)

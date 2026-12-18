@@ -93,3 +93,7 @@ And traderPRIME sits in the PRIME suite alongside exchangePRIME, brokerPRIME, so
 - Product documentation: [traderPRIME — AI-assisted ultra-low-latency cross-asset trading](/products/capital-markets/traderprime)
 - Related: [Building a Cross-Asset EMS for Humans and Algorithms](/blog/building-a-cross-asset-ems-for-humans-and-algorithms)
 - Related: [Ultra-Low-Latency Cross-Asset APIs](/blog/ultra-low-latency-cross-asset-apis)
+- Trade8 website: [trade8.dev](https://trade8.dev/)
+- Trade8 source on GitHub: [github.com/Trade8-dev/trade8](https://github.com/Trade8-dev/trade8)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

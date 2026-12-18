@@ -170,3 +170,7 @@ For firms evaluating an EMS:
 - Trade8 documentation: [Trade8 — professional trading](/products/sentin8-platform/trade8)
 - PRIME suite overview: [Capital Markets — the PRIME Suite](/products/capital-markets)
 - Related: [Where Machine Learning Actually Improves Execution](/blog/where-machine-learning-improves-execution)
+- Trade8 website: [trade8.dev](https://trade8.dev/)
+- Trade8 source on GitHub: [github.com/Trade8-dev/trade8](https://github.com/Trade8-dev/trade8)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

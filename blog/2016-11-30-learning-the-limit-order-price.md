@@ -84,3 +84,7 @@ That distinction is what keeps an execution model honest: the benchmark is execu
 - Product documentation: [sorPRIME — machine learning smart order router](/products/ai/sorprime)
 - Related: [Machine Learning Smart Order Routing](/blog/machine-learning-smart-order-routing)
 - Related: [ML for Cost, Not Alpha](/blog/machine-learning-for-cost-not-alpha)
+- Smart order routing vertical: [exchange8.dev/docs/products/sor](https://exchange8.dev/docs/products/sor/)
+- SOR source on GitHub: [github.com/Exchange8-dev/exchange8-sor](https://github.com/Exchange8-dev/exchange8-sor)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

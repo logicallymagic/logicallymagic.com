@@ -125,3 +125,7 @@ Open finance is a long-term architecture, not a one-time integration. Building i
 - Open Finance Brasil; Consumer Data Right (Australia); Berlin Group openFinance (EU)
 - OpenFin8 documentation: [OpenFin8 — open finance](/products/sentin8-platform/openfin8)
 - Related: [Open Banking as a Revenue Line](/blog/open-banking-as-a-revenue-line)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- OpenFin8 website: [openfin8.dev](https://openfin8.dev/)
+- OpenFin8 source on GitHub: [github.com/OpenFin8/openfin8](https://github.com/OpenFin8/openfin8)

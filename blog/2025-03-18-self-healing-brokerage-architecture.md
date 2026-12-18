@@ -151,3 +151,5 @@ The trade-off is deliberate: complexity in the platform, in exchange for resilie
 - brokerPRIME documentation: [brokerPRIME — a resilient, self-healing, elastic brokerage platform](/products/capital-markets/brokerprime)
 - PRIME suite overview: [Capital Markets — the PRIME Suite](/products/capital-markets)
 - Related: [Anatomy of a Matching Engine](/blog/anatomy-of-a-matching-engine)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

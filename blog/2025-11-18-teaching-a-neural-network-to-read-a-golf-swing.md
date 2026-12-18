@@ -135,3 +135,5 @@ The value is in the precision and the immediacy: measuring what was previously f
 
 - AI Golf Coach documentation: [AI Golf Coach — inverse-kinematics RNN](/products/ai/golfcoach)
 - AI & Applied Intelligence overview: [AI & Applied Intelligence](/products/ai)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

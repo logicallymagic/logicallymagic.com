@@ -128,7 +128,7 @@ Early partners can contribute directly to these decisions.
 
 ## Where to follow along
 
-Design notes and vertical documentation live on [sentin8.dev/docs/verticals/](https://sentin8.dev/docs/verticals/). To discuss the design or explore early access, email [hello@logicallymagic.com](mailto:hello@logicallymagic.com).
+Design notes and vertical documentation live on [sentin8.dev/docs/platform/](https://sentin8.dev/docs/platform/). To discuss the design or explore early access, email [hello@logicallymagic.com](mailto:hello@logicallymagic.com).
 
 The vertical page is [Health8 — healthcare](/products/sentin8-platform/health8).
 
@@ -137,3 +137,6 @@ The vertical page is [Health8 — healthcare](/products/sentin8-platform/health8
 - Health8 documentation: [Health8 — healthcare](/products/sentin8-platform/health8)
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
 - Related: [Mandatory Tenant Isolation: Compliance as a Side Effect](/blog/mandatory-tenant-isolation)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Health8 source on GitHub: [github.com/Health8](https://github.com/Health8)

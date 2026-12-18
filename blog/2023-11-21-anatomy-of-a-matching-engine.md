@@ -143,3 +143,7 @@ A matching engine is a small piece of software with an outsized responsibility. 
 - Exchange8 documentation: [Exchange8 — capital markets & matching engine](/products/sentin8-platform/exchange8)
 - exchangePRIME documentation: [exchangePRIME — an advanced hybrid securities exchange](/products/capital-markets/exchangeprime)
 - Sentin8 platform documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Exchange8 website: [exchange8.dev](https://exchange8.dev/)
+- Exchange8 source on GitHub: [github.com/Exchange8-dev/exchange8](https://github.com/Exchange8-dev/exchange8)

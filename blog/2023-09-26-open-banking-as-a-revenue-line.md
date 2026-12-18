@@ -145,3 +145,9 @@ Open banking starts as a compliance requirement. Institutions that build it prop
 - Financial Data Exchange — open finance standards and API releases
 - OpenFin8 documentation: [OpenFin8 — open finance](/products/sentin8-platform/openfin8)
 - Bank8 documentation: [Bank8 — banking, payments & Open Banking](/products/sentin8-platform/bank8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Bank8 website: [bank8.dev](https://bank8.dev/)
+- Bank8 source on GitHub: [github.com/Bank8-dev/bank8](https://github.com/Bank8-dev/bank8)
+- OpenFin8 website: [openfin8.dev](https://openfin8.dev/)
+- OpenFin8 source on GitHub: [github.com/OpenFin8/openfin8](https://github.com/OpenFin8/openfin8)

@@ -131,3 +131,6 @@ If you are considering replacing a patchwork stack, useful questions include:
 - Hotel8 documentation: [Hotel8 — hospitality](/products/sentin8-platform/hotel8)
 - Hotel8 site: [hotel8.dev](https://hotel8.dev/)
 - Sentin8 documentation: [Sentin8 — the post-quantum platform](/products/sentin8-platform/sentin8)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Hotel8 source on GitHub: [github.com/Hotel8/hotel8](https://github.com/Hotel8/hotel8)

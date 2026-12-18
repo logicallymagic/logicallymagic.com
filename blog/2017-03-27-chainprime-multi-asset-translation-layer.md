@@ -74,3 +74,8 @@ Keeping that boundary clear is what lets exchangePRIME stay focused on matching 
 - Product documentation: [exchangePRIME — an advanced hybrid securities exchange](/products/capital-markets/exchangeprime)
 - Related: [securitiesPRIME: Clearing in Near Real Time](/blog/securitiesprime-instant-clearing)
 - Related: [Anatomy of a Hybrid Securities Exchange](/blog/anatomy-of-a-hybrid-securities-exchange)
+- Exchange8 website: [exchange8.dev](https://exchange8.dev/)
+- Clearing source on GitHub: [github.com/Exchange8-dev/exchange8-clearing](https://github.com/Exchange8-dev/exchange8-clearing)
+- Settlement source on GitHub: [github.com/Exchange8-dev/exchange8-settlement](https://github.com/Exchange8-dev/exchange8-settlement)
+- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
+- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

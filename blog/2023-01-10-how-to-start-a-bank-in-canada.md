@@ -170,6 +170,9 @@ The process is demanding, but it is not arbitrary. OSFI publishes its expectatio
 - OSFI Guideline B-8, *Deterring and Detecting Money Laundering and Terrorist Financing*
 - OSFI Guideline E-13, *Regulatory Compliance Management*
 - Portfolio+, *How Do You Open a Bank in Canada?* (August 2022) and *What Is a Schedule I Bank?* (September 2022)
+- Sentin8 platform: [sentin8.dev](https://sentin8.dev/)
+- Platform source on GitHub: [github.com/Sentin8/sentin8](https://github.com/Sentin8/sentin8)
+- Bank8 source on GitHub: [github.com/Bank8-dev/bank8](https://github.com/Bank8-dev/bank8)
 
 ---
 
