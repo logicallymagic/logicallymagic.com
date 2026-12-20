@@ -137,6 +137,13 @@ const config = {
               {label: 'Contact', to: '/contact'},
             ],
           },
+          {
+            title: 'Legal',
+            items: [
+              {label: 'Privacy Policy', to: '/privacy'},
+              {label: 'Terms & Conditions', to: '/terms'},
+            ],
+          },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} logically MAGIC Inc.`,
       },

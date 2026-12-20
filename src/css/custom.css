@@ -662,3 +662,60 @@ html {
   display: block;
   margin: 1.25rem auto 2rem;
 }
+
+/* ---------- Legal pages (privacy, terms) ---------- */
+.lm-prose {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--lm-text);
+}
+
+.lm-prose h2 {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--lm-text);
+  margin: 2.25rem 0 0.75rem;
+}
+
+.lm-prose h2:first-of-type {
+  margin-top: 1.5rem;
+}
+
+.lm-prose p {
+  margin: 0 0 1rem;
+  color: var(--lm-muted);
+}
+
+.lm-prose ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  color: var(--lm-muted);
+}
+
+.lm-prose li {
+  margin-bottom: 0.5rem;
+}
+
+.lm-prose a {
+  color: var(--lm-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lm-prose code {
+  font-size: 0.9em;
+  background: var(--lm-code-bg);
+  border: 1px solid var(--lm-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.lm-prose .lm-callout {
+  margin-bottom: 1.75rem;
+}
+
+.lm-prose .lm-callout p:last-child {
+  margin-bottom: 0;
+}
