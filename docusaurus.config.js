@@ -21,13 +21,6 @@ const config = {
     locales: ['en'],
   },
 
-  stylesheets: [
-    {
-      href: 'https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap',
-      rel: 'stylesheet',
-    },
-  ],
-
   presets: [
     [
       'classic',
@@ -57,7 +50,7 @@ const config = {
           onInlineTags: 'warn',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/fonts.css', './src/css/custom.css'],
         },
         sitemap: {
           changefreq: 'weekly',

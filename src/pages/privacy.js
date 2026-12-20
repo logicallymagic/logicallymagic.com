@@ -135,26 +135,16 @@ export default function PrivacyPolicy() {
 
                 <h2>5. Third-party requests and external links</h2>
                 <p>
-                  The website loads its typeface from a third party: the{' '}
-                  <strong>Google Fonts</strong> service (<code>fonts.googleapis.com</code>),
-                  operated by Google LLC. Requesting a web font means your browser sends a
-                  request to that service, which technically includes your IP address and
-                  browser information. See{' '}
-                  <a
-                    href="https://policies.google.com/privacy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Google&rsquo;s Privacy Policy
-                  </a>
-                  . The website itself does not embed third-party analytics, adverts, or
-                  tracking scripts.
+                  The website serves its own assets. Its typeface (Quicksand) is{' '}
+                  <strong>self-hosted</strong> from this domain alongside the stylesheets,
+                  scripts, and images — the page does not contact any third-party font,
+                  analytics, advertising, or tracking service when you visit it.
                 </p>
                 <p>
                   Pages on this website link to external sites — our product websites,
-                  GitHub, LinkedIn, X / Twitter, and the documentation of others. Clicking
-                  those links takes you to a third-party site that applies its own privacy
-                  policy; this policy does not apply there.
+                  GitHub, LinkedIn, X / Twitter, and the documentation of others. Those
+                  links are followed only if you choose to click them; the target site then
+                  applies its own privacy policy, and this policy does not apply there.
                 </p>
 
                 <h2>6. No sale or sharing of personal information</h2>
