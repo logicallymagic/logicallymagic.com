@@ -92,7 +92,3 @@ The architecture is a brokerage core designed for resilience, elasticity and zer
 - Product documentation: [brokerPRIME — a resilient, self-healing, elastic brokerage platform](/products/capital-markets/brokerprime)
 - Related: [CQRS and Event Sourcing in Practice](/blog/cqrs-and-event-sourcing-in-practice)
 - Related: [Self-Healing Brokerage Architecture](/blog/self-healing-brokerage-architecture)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)
-- Trade8 website: [trade8.dev](https://trade8.dev/)
-- Trade8 source on GitHub: [github.com/Trade8-dev/trade8](https://github.com/Trade8-dev/trade8)

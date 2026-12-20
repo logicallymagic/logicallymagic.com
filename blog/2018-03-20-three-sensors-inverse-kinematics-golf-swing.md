@@ -84,5 +84,3 @@ That is the same reasoning that makes inverse kinematics useful in robotics, ani
 - Product documentation: [AI Golf Coach — inverse-kinematics RNN](/products/ai/golfcoach)
 - Related: [Teaching a Neural Network to Read a Golf Swing](/blog/teaching-a-neural-network-to-read-a-golf-swing)
 - Related: [Stochastic Continuous-Time Recurrent Neural Networks](/blog/stochastic-continuous-time-recurrent-neural-networks)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

@@ -87,5 +87,3 @@ That is a recurring idea across the portfolio: the history is the truth, and the
 - Product documentation: [AI Golf Coach — inverse-kinematics RNN](/products/ai/golfcoach)
 - Related: [CQRS and Event Sourcing in Practice](/blog/cqrs-and-event-sourcing-in-practice)
 - Related: [Three Sensors and a Golf Swing](/blog/three-sensors-inverse-kinematics-golf-swing)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

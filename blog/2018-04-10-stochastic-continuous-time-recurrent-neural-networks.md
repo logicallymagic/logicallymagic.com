@@ -76,5 +76,3 @@ The value is in the precision and the immediacy: measuring what was previously f
 - Product documentation: [AI Golf Coach — inverse-kinematics RNN](/products/ai/golfcoach)
 - Related: [Three Sensors and a Golf Swing](/blog/three-sensors-inverse-kinematics-golf-swing)
 - Related: [Teaching a Neural Network to Read a Golf Swing](/blog/teaching-a-neural-network-to-read-a-golf-swing)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

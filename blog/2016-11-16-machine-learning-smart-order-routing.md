@@ -87,7 +87,3 @@ If you are considering using machine learning for your trading application, keep
 - Product documentation: [sorPRIME — machine learning smart order router](/products/ai/sorprime)
 - Related: [Where Machine Learning Actually Improves Execution](/blog/where-machine-learning-improves-execution)
 - Related: [Learning the Limit Order Price](/blog/learning-the-limit-order-price)
-- Smart order routing vertical: [exchange8.dev/docs/products/sor](https://exchange8.dev/docs/products/sor/)
-- SOR source on GitHub: [github.com/Exchange8-dev/exchange8-sor](https://github.com/Exchange8-dev/exchange8-sor)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

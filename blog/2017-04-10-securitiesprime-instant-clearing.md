@@ -79,8 +79,3 @@ That gap is a records problem before it is a technology problem — and a shared
 - Product documentation: [exchangePRIME — an advanced hybrid securities exchange](/products/capital-markets/exchangeprime)
 - Related: [chainPRIME: Multi-Asset Translation Layer](/blog/chainprime-multi-asset-translation-layer)
 - Related: [Anatomy of a Hybrid Securities Exchange](/blog/anatomy-of-a-hybrid-securities-exchange)
-- Exchange8 website: [exchange8.dev](https://exchange8.dev/)
-- Exchange8 source on GitHub: [github.com/Exchange8-dev/exchange8](https://github.com/Exchange8-dev/exchange8)
-- Clearing source on GitHub: [github.com/Exchange8-dev/exchange8-clearing](https://github.com/Exchange8-dev/exchange8-clearing)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)

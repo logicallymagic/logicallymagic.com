@@ -91,7 +91,3 @@ With event sourcing, after a failure the service replays its event history and a
 - Product documentation: [brokerPRIME — a resilient, self-healing, elastic brokerage platform](/products/capital-markets/brokerprime)
 - Related: [Events and Aggregates Beat Data](/blog/events-and-aggregates-over-data-and-relations)
 - Related: [Self-Healing Brokerage Architecture](/blog/self-healing-brokerage-architecture)
-- logically MAGIC: [www.logicallymagic.com](https://www.logicallymagic.com/)
-- logically MAGIC on GitHub: [github.com/logicallymagic](https://github.com/logicallymagic)
-- Trade8 website: [trade8.dev](https://trade8.dev/)
-- Trade8 source on GitHub: [github.com/Trade8-dev/trade8](https://github.com/Trade8-dev/trade8)
