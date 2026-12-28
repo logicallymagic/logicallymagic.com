@@ -41,10 +41,6 @@ export default function Contact() {
                     <a href="https://www.linkedin.com/company/logically-magic" target="_blank" rel="noopener noreferrer">
                       LinkedIn
                     </a>
-                    {' · '}
-                    <a href="https://twitter.com/logicallyMAGIC" target="_blank" rel="noopener noreferrer">
-                      X / Twitter
-                    </a>
                   </p>
                 </div>
               </div>
@@ -58,6 +54,8 @@ export default function Contact() {
                     <a href="https://bank8.dev/" target="_blank" rel="noopener noreferrer">bank8.dev</a>
                     {' · '}
                     <a href="https://exchange8.dev/" target="_blank" rel="noopener noreferrer">exchange8.dev</a>
+                    {' · '}
+                    <a href="https://chain8.dev/" target="_blank" rel="noopener noreferrer">chain8.dev</a>
                   </p>
                 </div>
               </div>

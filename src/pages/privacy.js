@@ -57,6 +57,10 @@ export default function PrivacyPolicy() {
                   <a href="https://bank8.dev/" target="_blank" rel="noopener noreferrer">
                     bank8.dev
                   </a>
+                  ,{' '}
+                  <a href="https://chain8.dev/" target="_blank" rel="noopener noreferrer">
+                    chain8.dev
+                  </a>
                   , and the other product sites we link to), each of which may have its own
                   terms and privacy practices. Nor does it cover any separate agreement you
                   enter into with logically MAGIC Inc. for products or services.
@@ -142,7 +146,7 @@ export default function PrivacyPolicy() {
                 </p>
                 <p>
                   Pages on this website link to external sites — our product websites,
-                  GitHub, LinkedIn, X / Twitter, and the documentation of others. Those
+                  GitHub, LinkedIn, and the documentation of others. Those
                   links are followed only if you choose to click them; the target site then
                   applies its own privacy policy, and this policy does not apply there.
                 </p>

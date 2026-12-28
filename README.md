@@ -68,7 +68,7 @@ docusaurus.config.js   Site config (navbar, footer, metadata, sitemap)
 sidebars.js            Products sidebar (Platform / Capital Markets / AI)
 docs/                  Product pages (route base: /products)
   sentin8-platform/    Sentin8 + Bank8, Exchange8, Trade8, Bill8, Email8,
-                       Hotel8, Health8
+                       Hotel8, Health8, Chain8
   capital-markets/     exchangePRIME, brokerPRIME, traderPRIME
   ai/                  sorPRIME, Open Banking, iReal.Ai, iEHR, AI Golf
                        Coach, authPRIME

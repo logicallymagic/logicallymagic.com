@@ -93,6 +93,17 @@ export const products = [
     external: 'https://serv.sentin8.dev/',
   },
   {
+    id: 'chain8',
+    name: 'Chain8',
+    category: 'Settlement Chain',
+    tagline: 'Autonomous, quantum-safe, multi-asset settlement chain',
+    description:
+      'A permissioned, account-based, deterministic settlement chain for registered stablecoins — asset-generic, per-asset reserve coverage, and post-quantum signatures.',
+    image: '/img/project-grid/chain8.png',
+    href: '/products/sentin8-platform/chain8',
+    external: 'https://chain8.dev/',
+  },
+  {
     id: 'email8',
     name: 'Email8',
     category: 'Communication',
@@ -283,6 +294,12 @@ export const productCategories = [
     description:
       'Modern email infrastructure — transfer engine, JMAP data core, and full-protocol access.',
     href: '/products/sentin8-platform/email8',
+  },
+  {
+    label: 'Settlement Chain',
+    description:
+      'An autonomous, quantum-safe, multi-asset settlement chain for registered stablecoins — Chain8.',
+    href: '/products/sentin8-platform/chain8',
   },
   {
     label: 'IT Service Management',

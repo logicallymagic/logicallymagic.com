@@ -79,8 +79,9 @@ export default function TermsAndConditions() {
                   logos, and code (but excluding third-party materials and links) — are owned
                   by or licensed to logically MAGIC Inc. and are protected by copyright and
                   other intellectual property laws. The names Sentin8, Bank8, Exchange8,
-                  Trade8, Bill8, Email8, Hotel8, Wallet8, OpenFin8, Health8, Serv8, the PRIME
-                  suite names, and logically MAGIC are trademarks of logically MAGIC Inc.
+                  Trade8, Bill8, Email8, Hotel8, Wallet8, OpenFin8, Health8, Serv8, Chain8,
+                  the PRIME suite names, and logically MAGIC are trademarks of logically
+                  MAGIC Inc.
                 </p>
                 <p>
                   You may view, download, and print pages from this website for your own
@@ -92,8 +93,8 @@ export default function TermsAndConditions() {
                 <h2>5. Links to other websites</h2>
                 <p>
                   This website contains links to third-party websites and resources — our
-                  product websites, GitHub repositories, LinkedIn, X / Twitter, standards
-                  bodies, and other sources. Those links are provided for convenience only. We
+                  product websites, GitHub repositories, LinkedIn, standards bodies, and
+                  other sources. Those links are provided for convenience only. We
                   do not control those sites and are not responsible for their content,
                   availability, or practices. Their terms and privacy policies apply to your
                   use of them.

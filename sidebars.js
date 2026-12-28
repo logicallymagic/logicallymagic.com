@@ -14,6 +14,7 @@ const sidebars = {
         'sentin8-platform/trade8',
         'sentin8-platform/bill8',
         'sentin8-platform/serv8',
+        'sentin8-platform/chain8',
         'sentin8-platform/email8',
         'sentin8-platform/hotel8',
         'sentin8-platform/health8',
