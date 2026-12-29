@@ -93,7 +93,7 @@ export default function Home() {
               <h2 className="lm-section__title">Committed to the open community</h2>
               <p className="lm-section__lead">
                 We build in the open. Across our organizations we design and
-                maintain 95+ repositories — sharing our code, our
+                maintain 200+ repositories — sharing our code, our
                 architectures, and our design docs openly. From the Sentin8
                 platform's design decisions to full product source, we
                 believe knowledge compounds when it's shared.
@@ -101,7 +101,7 @@ export default function Home() {
             </div>
             <div className="feature-grid">
               <div className="feature">
-                <h3 className="feature__title">95+ repositories</h3>
+                <h3 className="feature__title">200+ repositories</h3>
                 <p className="feature__text">
                   Actively designed and maintained across our organizations —
                   platform verticals, SDKs, tooling, and reference designs.
