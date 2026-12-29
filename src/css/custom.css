@@ -291,10 +291,12 @@ html {
 }
 
 .product-card__image {
-  aspect-ratio: 16 / 10;
+  /* 1200x630 og-card ratio — the product images are never cropped.
+     Square PRIME/AI thumbs letterbox onto their own white canvas. */
+  aspect-ratio: 1200 / 630;
   width: 100%;
-  object-fit: cover;
-  background: #eef1f6;
+  object-fit: contain;
+  background: #ffffff;
   border-bottom: 1px solid var(--lm-border);
 }
 
