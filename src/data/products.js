@@ -96,9 +96,9 @@ export const products = [
     id: 'chain8',
     name: 'Chain8',
     category: 'Settlement Chain',
-    tagline: 'Autonomous, quantum-safe, multi-asset settlement chain',
+    tagline: 'A multi-asset settlement chain',
     description:
-      'A permissioned, account-based, deterministic settlement chain for registered stablecoins — asset-generic, per-asset reserve coverage, and post-quantum signatures.',
+      'A permissioned, account-based, deterministic settlement chain for registered assets — every asset type is a rule profile, with per-asset backing coverage and post-quantum signatures.',
     image: '/img/project-grid/chain8.png',
     href: '/products/sentin8-platform/chain8',
     external: 'https://chain8.dev/',
@@ -298,7 +298,7 @@ export const productCategories = [
   {
     label: 'Settlement Chain',
     description:
-      'An autonomous, quantum-safe, multi-asset settlement chain for registered stablecoins — Chain8.',
+      'A permissioned, deterministic multi-asset settlement chain for registered assets — every asset type is a rule profile. Chain8.',
     href: '/products/sentin8-platform/chain8',
   },
   {
